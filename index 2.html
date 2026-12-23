@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andhra Dosa — Sector 21, Kharghar, Navi Mumbai</title>
+<meta name="description" content="Andhra Dosa in Sector 21, Kharghar. Open daily 9:00 AM to 9:00 PM. Crisp dosas, a 13-strong ragi range, podi dosas, idli, punugulu and filter coffee. Shop 12, Chaturbhuj CHS. Order online on Swiggy, Zomato and Ownly, or call +91 81698 06504.">
+<meta name="theme-color" content="#180a26">
+<style>
+:root{
+  --ink:#180a26; --char:#221033; --char2:#2d1745;
+  --cream:#faf3ea; --paper:#fdf9f3; --cream-dim:#d8c9e4;
+  --green:#ff7a1a; --green-deep:#6d28a8; --green-soft:#f3e8fd;
+  --accent2:#ff5a1f;
+  --line:rgba(250,243,234,.15); --line-dark:rgba(24,10,38,.13);
+  --radius:22px;
+  --font:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--ink);color:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--green);color:var(--ink)}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(24,10,38,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:.14em;font-size:15px;text-transform:uppercase}
+.brand .mark{width:34px;height:34px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:var(--ink);font-size:17px;font-weight:900;letter-spacing:0}
+.brand small{display:block;font-size:10px;letter-spacing:.24em;color:var(--cream-dim);font-weight:600}
+nav.links{display:flex;align-items:center;gap:28px}
+nav.links a{text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cream-dim);transition:color .2s}
+nav.links a:hover{color:var(--cream)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid transparent;transition:transform .18s,background .18s,color .18s,border-color .18s;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn-green{background:var(--green);color:var(--ink)}
+.btn-green:hover{background:#ff9040}
+.btn-ghost{border-color:rgba(246,241,231,.4);color:var(--cream);background:transparent}
+.btn-ghost:hover{border-color:var(--cream)}
+.btn-dark{background:var(--ink);color:var(--cream)}
+.btn-call{padding:10px 20px;font-size:14px;white-space:nowrap}
+.brand span{white-space:nowrap}
+@media(max-width:720px){nav.links a:not(.btn){display:none}.btn-call{padding:9px 15px;font-size:13px}.brand{font-size:13px;gap:8px}.brand .mark{width:30px;height:30px}}
+
+/* hero */
+.hero{position:relative;padding:150px 0 0;background:
+  radial-gradient(900px 520px at 85% -10%,rgba(255,122,26,.22),transparent 60%),
+  radial-gradient(700px 480px at -10% 30%,rgba(147,51,234,.20),transparent 60%),
+  linear-gradient(180deg,#180a26,#24103c 70%,#180a26)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--green);border:1px solid rgba(255,122,26,.55);padding:8px 16px;border-radius:999px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+.open-badge.is-open{color:#7ee2a0;border-color:rgba(46,204,113,.55)}
+.open-badge.is-open::before{background:#2ecc71;box-shadow:0 0 0 4px rgba(46,204,113,.18)}
+.open-badge.is-closed{color:#ffb27d;border-color:rgba(255,90,31,.6)}
+.open-badge.is-closed::before{background:var(--accent2);box-shadow:0 0 0 4px rgba(255,90,31,.16)}
+.status-pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,122,26,.5);color:#ffb27d}
+.status-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+.status-pill.is-open{color:#7ee2a0;border-color:rgba(46,204,113,.55)}
+.status-pill.is-open::before{background:#2ecc71;box-shadow:0 0 0 4px rgba(46,204,113,.18)}
+.status-pill.is-closed{color:#ffb27d;border-color:rgba(255,90,31,.6)}
+.status-pill.is-closed::before{background:var(--accent2);box-shadow:0 0 0 4px rgba(255,90,31,.16)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:44px 0 70px}
+h1{font-size:clamp(56px,10.5vw,124px);line-height:.94;font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+h1 .thin{display:block;color:transparent;-webkit-text-stroke:2px var(--cream)}
+h1 .dot{color:var(--accent2);-webkit-text-stroke:0}
+.hero p.lede{margin:26px 0 34px;font-size:clamp(17px,2.2vw,20px);color:var(--cream-dim);max-width:34em}
+.hero p.lede b{color:var(--cream)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:36px;font-size:14px;color:var(--cream-dim)}
+.hero-meta b{color:var(--cream)}
+.hero-art{position:relative}
+.hero-art .plate{filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))}
+.badge{position:absolute;background:var(--cream);color:var(--ink);border-radius:16px;padding:12px 16px;box-shadow:0 18px 40px rgba(0,0,0,.45);font-size:13px;line-height:1.35}
+.badge b{display:block;font-size:17px}
+.badge .tag{color:var(--accent2);font-weight:800;letter-spacing:.14em;font-size:10px;text-transform:uppercase}
+.badge-a{top:6%;right:-2%;transform:rotate(3deg)}
+.badge-b{bottom:8%;left:-4%;transform:rotate(-3deg)}
+.badge-b .tag{color:#6d28a8}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;padding-bottom:56px}.hero-art{max-width:420px;margin:0 auto;width:100%}}
+
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:16px 0;background:rgba(246,241,231,.03)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 30s linear infinite}
+.marquee span{font-size:15px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--cream-dim);padding:0 26px;white-space:nowrap}
+.marquee span i{color:var(--green);font-style:normal;padding-right:52px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:96px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:46px;flex-wrap:wrap}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+h2{font-size:clamp(36px,5.4vw,58px);font-weight:900;letter-spacing:-.02em;line-height:1.02;text-transform:uppercase}
+.sec-head p{color:var(--cream-dim);max-width:30em;font-size:16px}
+
+/* order online */
+.order-sec{background:linear-gradient(135deg,#2d1745,#180a26);padding:64px 0}
+.order-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:30px}
+.order-head p{color:var(--cream-dim);max-width:32em;font-size:16px}
+.order-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.order-card{display:flex;align-items:center;gap:18px;text-decoration:none;background:rgba(250,243,234,.05);border:1.5px solid var(--line);border-radius:var(--radius);padding:24px 26px;transition:transform .22s,border-color .22s,background .22s}
+.order-card:hover{transform:translateY(-5px);background:rgba(250,243,234,.09)}
+.order-card .mark{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:24px;font-weight:900;color:#fff}
+.order-card.swiggy .mark{background:#fc8019}
+.order-card.swiggy:hover{border-color:#fc8019}
+.order-card.zomato .mark{background:#e23744}
+.order-card.zomato:hover{border-color:#e23744}
+.order-card.ownly .mark{background:linear-gradient(135deg,#7c3aed,#ff7a1a)}
+.order-card.ownly:hover{border-color:#a76dff}
+.order-card small{display:block;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-dim)}
+.order-card b{font-size:21px;letter-spacing:-.01em}
+.order-card .arrow{margin-left:auto;font-size:22px;color:var(--green);font-weight:900}
+@media(max-width:880px){.order-grid{grid-template-columns:1fr}.order-sec{padding:52px 0}}
+
+/* specials */
+.specials{background:var(--char)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{position:relative;background:linear-gradient(160deg,var(--char2),#1c0d30);border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px;overflow:hidden;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);border-color:rgba(255,122,26,.6)}
+.card .num{font-size:13px;font-weight:800;letter-spacing:.24em;color:var(--green)}
+.card h3{font-size:26px;font-weight:800;line-height:1.15;margin:16px 0 10px}
+.card p{color:var(--cream-dim);font-size:15px;min-height:3.2em}
+.card .foot{display:flex;align-items:center;justify-content:space-between;margin-top:26px}
+.price{font-size:34px;font-weight:900;letter-spacing:-.02em}
+.price small{font-size:14px;font-weight:600;color:var(--cream-dim)}
+.pill{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:7px 13px;border-radius:999px;background:rgba(255,122,26,.16);color:#ffb27d;border:1px solid rgba(255,122,26,.45)}
+.pill.green{background:rgba(167,109,255,.18);color:#d3b3ff;border-color:rgba(167,109,255,.45)}
+.card::after{content:"";position:absolute;right:-46px;top:-46px;width:130px;height:130px;border-radius:50%;border:1.5px dashed rgba(246,241,231,.18)}
+@media(max-width:880px){.cards{grid-template-columns:1fr}}
+
+/* menu */
+.menu-sec{background:var(--paper);color:var(--ink);border-radius:44px 44px 0 0}
+.menu-sec .kicker{color:var(--green-deep)}
+.menu-sec .sec-head p{color:#66597a}
+.menu-tools{position:sticky;top:66px;z-index:20;background:rgba(253,249,243,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:18px 0 14px;margin-bottom:14px;border-bottom:1px solid var(--line-dark)}
+.search{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line-dark);border-radius:999px;padding:6px 8px 6px 22px;max-width:560px}
+.search svg{flex:none;color:#9a8bab}
+.search input{flex:1;border:0;outline:0;font:inherit;font-size:16px;background:transparent;color:var(--ink);padding:10px 0;min-width:0}
+.search .count{flex:none;background:var(--green-soft);color:var(--green-deep);font-size:12px;font-weight:800;padding:8px 14px;border-radius:999px;letter-spacing:.04em}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.chip{font:inherit;font-size:13.5px;font-weight:700;padding:9px 17px;border-radius:999px;border:1.5px solid var(--line-dark);background:transparent;color:#463a58;cursor:pointer;transition:all .18s}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip.active{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.cat-block{padding:40px 0 8px}
+.cat-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.cat-head h3{font-size:24px;font-weight:900;letter-spacing:-.01em;text-transform:uppercase}
+.cat-head .rule{flex:1;height:1.5px;background:var(--ink);opacity:.85}
+.cat-head .n{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--green-deep)}
+.cat-note{color:#66597a;font-size:14.5px;margin-bottom:10px}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:4px 56px}
+.item{display:flex;align-items:baseline;gap:12px;padding:13px 10px;border-radius:12px;transition:background .15s}
+.item:hover{background:#fff}
+.veg{flex:none;width:15px;height:15px;border:1.8px solid #1a7a3c;border-radius:4px;display:grid;place-items:center;transform:translateY(2px)}
+.veg::after{content:"";width:7px;height:7px;border-radius:50%;background:#1a7a3c}
+.item .name{font-weight:650;font-size:16.5px}
+.item .note{display:block;font-size:13px;color:#8d7fa3;font-weight:500;margin-top:1px}
+.item .leader{flex:1;border-bottom:2px dotted #d5c6e6;transform:translateY(-4px);min-width:24px}
+.item .amt{font-weight:850;font-size:16.5px;white-space:nowrap}
+.item .amt::before{content:"₹";font-size:13px;color:#8d7fa3;margin-right:1px}
+.no-results{display:none;text-align:center;padding:56px 20px;color:#66597a;font-size:17px}
+.no-results b{color:var(--ink)}
+@media(max-width:820px){.items{grid-template-columns:1fr}}
+
+/* why */
+.why{background:var(--paper);color:var(--ink);padding-top:30px}
+.why-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.why .kicker{color:var(--green-deep)}
+.why p.body{color:#4d4062;font-size:17px;max-width:36em;margin-top:20px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat{background:var(--ink);color:var(--cream);border-radius:var(--radius);padding:28px 26px}
+.stat .big{font-size:46px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.stat .big em{color:var(--green);font-style:normal}
+.stat p{color:var(--cream-dim);font-size:14px;margin-top:10px}
+.stat.red .big em{color:var(--accent2)}
+@media(max-width:880px){.why-grid{grid-template-columns:1fr}}
+
+/* visit */
+.visit{background:radial-gradient(800px 460px at 90% 0,rgba(255,122,26,.18),transparent 60%),var(--ink);border-radius:44px 44px 0 0;margin-top:-44px;position:relative}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.addr{font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.35;margin:22px 0 8px}
+.visit .sub{color:var(--cream-dim);font-size:16px}
+.visit-cta{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
+.info-card{background:var(--char2);border:1px solid var(--line);border-radius:var(--radius);padding:8px 30px}
+.info-row{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.info-row:last-child{border:0}
+.info-row span{color:var(--cream-dim)}
+.info-row b{text-align:right}
+.info-row a{text-decoration:none;color:var(--green)}
+@media(max-width:880px){.visit-grid{grid-template-columns:1fr}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:44px 0 120px;background:var(--ink)}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--cream-dim);font-size:14.5px}
+.foot b{color:var(--cream);letter-spacing:.14em;text-transform:uppercase;font-size:14px}
+.foot a{color:var(--cream-dim);text-decoration:none}
+.foot a:hover{color:var(--green)}
+
+/* mobile call bar */
+.callbar{display:none}
+@media(max-width:720px){
+  .callbar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:14px;right:14px;bottom:14px;z-index:55;background:rgba(34,16,51,.94);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:8px;box-shadow:0 22px 50px rgba(0,0,0,.5)}
+  .callbar a{text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:13px 4px;border-radius:14px;color:var(--cream)}
+  .callbar a.primary{background:var(--green);color:var(--ink)}
+  section{padding:72px 0}
+  .hero{padding-top:118px}
+}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .marquee-track{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn,.card{transition:none}
+}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mark">A</span><span>Andhra Dosa<small>Sector 21 · Kharghar</small></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#specials">Specials</a>
+      <a href="#menu">Menu</a>
+      <a href="#order">Order</a>
+      <a href="#visit">Visit</a>
+      <a class="btn btn-green btn-call" href="tel:+918169806504">Call to order</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow open-badge" data-open-badge aria-live="polite">Open daily · 9:00 AM – 9:00 PM</span>
+    <div class="hero-grid">
+      <div>
+        <h1>Andhra<span class="thin">Dosa<span class="dot">.</span></span></h1>
+        <p class="lede">Crisp, golden dosas off the tawa, a <b>13-strong ragi range</b> with no soda and no rice, podi everything — and filter coffee to finish. A small neighbourhood spot in Sector 21.</p>
+        <div class="hero-cta">
+          <a class="btn btn-green" href="#menu">Explore the menu</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Andhra+Dosa+Shop+12+Chaturbhuj+CHS+Sector+21+Kharghar+Navi+Mumbai" target="_blank" rel="noopener">Get directions</a>
+        </div>
+        <div class="hero-meta">
+          <span>Open daily <b>9:00 AM – 9:00 PM</b></span>
+          <span><b>57</b> items on the menu</span>
+          <span>Punugulu <b>4–6 PM</b></span>
+          <span>Filter coffee <b>₹35</b></span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <!-- Stylised dosa plate, drawn in SVG. Swap for a food photo later. -->
+        <svg class="plate" viewBox="0 0 520 520" role="img" aria-label="Illustration of a dosa on a plate">
+          <defs>
+            <radialGradient id="plateG" cx="50%" cy="42%" r="65%">
+              <stop offset="0%" stop-color="#fdfaf2"/><stop offset="78%" stop-color="#efe7d6"/><stop offset="100%" stop-color="#ddd2ba"/>
+            </radialGradient>
+            <linearGradient id="dosaG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f3dfae"/><stop offset="55%" stop-color="#e4c07c"/><stop offset="100%" stop-color="#c99a4e"/>
+            </linearGradient>
+            <linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#3b1470"/>
+            </linearGradient>
+          </defs>
+          <circle cx="260" cy="260" r="238" fill="url(#plateG)"/>
+          <circle cx="260" cy="260" r="238" fill="none" stroke="rgba(24,10,38,.15)" stroke-width="2"/>
+          <circle cx="260" cy="260" r="196" fill="none" stroke="rgba(24,10,38,.10)" stroke-width="2"/>
+          <path d="M78 352 Q150 190 330 128 Q452 88 470 96 Q452 250 330 340 Q190 442 78 352Z" fill="url(#leafG)" opacity=".95"/>
+          <path d="M96 344 Q260 250 452 108" fill="none" stroke="rgba(246,241,231,.35)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M128 330 L392 150 Q414 136 420 158 L404 300 Q400 336 362 344 L176 376 Q132 382 128 330Z" fill="url(#dosaG)"/>
+          <path d="M128 330 L392 150 Q414 136 420 158 L412 232 L196 356 Q140 372 128 330Z" fill="#f7e8c2" opacity=".85"/>
+          <g fill="#b9823c" opacity=".55">
+            <circle cx="250" cy="268" r="7"/><circle cx="310" cy="228" r="5"/><circle cx="214" cy="300" r="5"/>
+            <circle cx="348" cy="196" r="6"/><circle cx="282" cy="300" r="4"/><circle cx="188" cy="330" r="4"/>
+          </g>
+          <g>
+            <circle cx="150" cy="168" r="42" fill="#fdfaf2" stroke="rgba(24,10,38,.14)" stroke-width="2"/>
+            <circle cx="150" cy="168" r="31" fill="#f4ead2"/>
+            <circle cx="140" cy="158" r="5" fill="#ff5a1f"/><circle cx="162" cy="176" r="4" fill="#6d28a8"/>
+            <circle cx="372" cy="392" r="42" fill="#fdfaf2" stroke="rgba(24,10,38,.14)" stroke-width="2"/>
+            <circle cx="372" cy="392" r="31" fill="#ff7a1a"/>
+            <circle cx="362" cy="382" r="5" fill="#6d28a8"/><circle cx="384" cy="402" r="4" fill="#ff5a1f"/>
+            <circle cx="150" cy="408" r="34" fill="#fdfaf2" stroke="rgba(24,10,38,.14)" stroke-width="2"/>
+            <circle cx="150" cy="408" r="24" fill="#e8a13c"/>
+          </g>
+        </svg>
+        <div class="badge badge-a"><span class="tag">House special</span><b>AD Special · ₹170</b>Ghee ragi, podi, onion, masala</div>
+        <div class="badge badge-b"><span class="tag">Evenings 4–6 PM</span><b>Punugulu · ₹89</b>12 pieces, crisp &amp; hot</div>
+      </div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+</div>
+
+<!-- Order online: TODO paste exact listing URL for each platform (replace href="#") -->
+<section class="order-sec" id="order">
+  <div class="wrap">
+    <div class="order-head reveal">
+      <div><div class="kicker">Order online</div><h2>Dosa, delivered</h2></div>
+      <p>Can’t make it to Sector 21? Find Andhra Dosa on your favourite app and get it delivered hot.</p>
+    </div>
+    <div class="order-grid">
+      <a class="order-card swiggy reveal" href="https://www.swiggy.com/direct/brand/370873?source=swiggy-direct&amp;subSource=instagram" data-order-link="swiggy" target="_blank" rel="noopener">
+        <span class="mark" aria-hidden="true">S</span>
+        <span><small>Order on</small><b>Swiggy</b></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <!-- TODO: paste exact Zomato listing URL -->
+      <a class="order-card zomato reveal" href="#" data-order-link="zomato" target="_blank" rel="noopener">
+        <span class="mark" aria-hidden="true">Z</span>
+        <span><small>Order on</small><b>Zomato</b></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <!-- TODO: paste exact Ownly listing URL -->
+      <a class="order-card ownly reveal" href="#" data-order-link="ownly" target="_blank" rel="noopener">
+        <span class="mark" aria-hidden="true">O</span>
+        <span><small>Order on</small><b>Ownly</b></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="specials" id="specials">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="kicker">01 — Specials</div><h2>Worth the<br>trip alone</h2></div>
+      <p>The plates regulars come back for. Everything is made fresh on the tawa, to order.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="num">No. 01</div>
+        <h3>AD Special Ghee Ragi Dosa</h3>
+        <p>Our signature — ragi batter, generous ghee, podi, onion and potato masala, folded crisp.</p>
+        <div class="foot"><div class="price">₹170</div><span class="pill">House special</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="num">No. 02</div>
+        <h3>Punugulu</h3>
+        <p>Twelve golden, crisp-fried bites. An evening-only ritual — when they’re gone, they’re gone.</p>
+        <div class="foot"><div class="price">₹89</div><span class="pill green">4–6 PM daily</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="num">No. 03</div>
+        <h3>The Ragi Range</h3>
+        <p>Thirteen ragi dosas, plain to butter podi with onion. No soda, no rice added — just ragi.</p>
+        <div class="foot"><div class="price">₹85 <small>onwards</small></div><span class="pill green">No soda · No rice</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="menu-sec" id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="kicker">02 — The menu</div><h2>57 ways to<br>start the day</h2></div>
+      <p>Dosas, idli, evening specials and filter coffee. Search it, filter it — prices exactly as on the board at the shop.</p>
+    </div>
+    <div class="menu-tools">
+      <label class="search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="q" type="search" placeholder="Search dosa, idli, coffee…" aria-label="Search the menu" autocomplete="off">
+        <span class="count" id="count">57 items</span>
+      </label>
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    </div>
+    <div id="menuList"></div>
+    <div class="no-results" id="noResults">Nothing matches <b id="noResultsQ"></b> — try “ragi”, “podi” or “coffee”.</div>
+    <noscript><p style="padding:20px 0">Enable JavaScript to browse the full menu, or call us on +91 81698 06504.</p></noscript>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap why-grid">
+    <div class="reveal">
+      <div class="kicker">03 — Why Andhra Dosa</div>
+      <h2>Small shop.<br>Serious tawa.</h2>
+      <p class="body">Five tables, one hot tawa, and a menu built around doing the classics properly — batter with character, podi with a kick, chutney and sambar made fresh, and ragi dosas that don’t cut corners. Come for a quick filter coffee, stay for the AD Special.</p>
+      <div class="hero-cta" style="margin-top:30px">
+        <a class="btn btn-dark" href="tel:+918169806504">Call +91 81698 06504</a>
+        <a class="btn" style="border-color:rgba(24,10,38,.35);color:var(--ink)" href="#visit">Find us</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><div class="big">57</div><p>Items across dosas, idli, specials, beverages &amp; cool drinks</p></div>
+      <div class="stat reveal"><div class="big">13<em>+</em></div><p>Ragi dosas — no soda, no rice added</p></div>
+      <div class="stat reveal"><div class="big">₹35</div><p>Filter coffee, the proper finish to any dosa</p></div>
+      <div class="stat red reveal"><div class="big">4–6<em>pm</em></div><p>Punugulu hour — 12 pieces for ₹89</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap visit-grid">
+    <div class="reveal">
+      <div class="kicker">04 — Visit us</div>
+      <h2>Find the<br>tawa</h2>
+      <p class="addr">Shop 12, Chaturbhuj CHS,<br>Sector 21, Kharghar,<br>Navi Mumbai</p>
+      <p class="sub">Dine in at one of our five tables, call ahead for a parcel, or order online on Swiggy, Zomato or Ownly.</p>
+      <div class="visit-cta">
+        <a class="btn btn-green" href="tel:+918169806504">Call to order</a>
+        <a class="btn btn-ghost" href="https://wa.me/918169806504?text=Hi%20Andhra%20Dosa%2C%20I%27d%20like%20to%20place%20an%20order" target="_blank" rel="noopener">WhatsApp us</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Andhra+Dosa+Shop+12+Chaturbhuj+CHS+Sector+21+Kharghar+Navi+Mumbai" target="_blank" rel="noopener">Directions</a>
+      </div>
+    </div>
+    <div class="info-card reveal">
+      <div class="info-row"><span>Phone</span><b><a href="tel:+918169806504">+91 81698 06504</a></b></div>
+      <div class="info-row"><span>Hours</span><b>Open daily · 9:00 AM – 9:00 PM</b></div>
+      <div class="info-row"><span>Status</span><b><span class="status-pill" data-open-badge aria-live="polite">Open daily · 9:00 AM – 9:00 PM</span></b></div>
+      <div class="info-row"><span>Punugulu</span><b>4:00 – 6:00 PM</b></div>
+      <div class="info-row"><span>Seating</span><b>5 tables + parcel</b></div>
+      <div class="info-row"><span>Order online</span><b><a href="#order">Swiggy · Zomato · Ownly</a></b></div>
+      <div class="info-row"><span>Area</span><b>Sector 21, Kharghar</b></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>Andhra Dosa</b><br>Shop 12, Chaturbhuj CHS, Sector 21, Kharghar, Navi Mumbai<br>Open daily · 9:00 AM – 9:00 PM</div>
+    <div><a href="#menu">Menu</a> · <a href="#specials">Specials</a> · <a href="#order">Order online</a> · <a href="#visit">Visit</a><br>On Swiggy, Zomato &amp; Ownly · <a href="tel:+918169806504">+91 81698 06504</a></div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="primary" href="tel:+918169806504">Call</a>
+  <a href="https://wa.me/918169806504" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Andhra+Dosa+Shop+12+Chaturbhuj+CHS+Sector+21+Kharghar+Navi+Mumbai" target="_blank" rel="noopener">Directions</a>
+</div>
+
+<script>
+var MENU = [
+  {cat:"Plain Dosa", items:[["Plain Dosa",70],["Butter Plain Dosa",80],["Ghee Plain Dosa",80]]},
+  {cat:"Masala Dosa", items:[["Masala Dosa",90],["Butter Masala Dosa",100],["Ghee Masala Dosa",100],["Butter Podi Masala Dosa",110],["Ghee Podi Masala Dosa",110]]},
+  {cat:"Podi Dosa", items:[["Podi Dosa",80],["Butter Podi Dosa",90],["Ghee Podi Dosa",90]]},
+  {cat:"Coconut Dosa", items:[["Coconut Dosa",110,"2 small pieces"]]},
+  {cat:"Onion Dosa", items:[["Onion Dosa",85],["Butter Onion Dosa",95],["Ghee Onion Dosa",95],["Onion Masala Dosa",100],["Butter Onion Masala Dosa",115],["Ghee Onion Masala Dosa",115]]},
+  {cat:"Moong Dosa", items:[["Moong Dosa",75],["Ghee Podi Moong Dosa",95],["Onion Moong Dosa",90],["Butter Onion Moong Dosa",95],["Ghee Onion Moong Dosa",95],["Upma Moong Dosa",100],["Butter Upma Moong Dosa",110],["Ghee Upma Moong Dosa",110]]},
+  {cat:"Idli", items:[["Idli Chutney",60],["Idli Chutney Sambar",70],["Ghee Podi Idli Chutney Sambar",90]]},
+  {cat:"Beverages", items:[["Filter Coffee",35],["Tea",20],["Green Tea",15],["Water",10],["Lemon Tea",20]]},
+  {cat:"Cool Drinks", items:[["Hell Energy Drink",60,"250 ml"],["Paper Boat Drink",40,"215 ml"],["Schweppes Tonic Water",60,"300 ml"],["NATA Drink",40,"250 ml"],["Red Bull",125,"250 ml"],["Popping Boba",150,"330 ml"]]},
+  {cat:"Extras", items:[["Extra Chutney",10],["Extra Sambar",15]]},
+  {cat:"Ragi Specials", note:"No soda, no rice added.", items:[["Plain Ragi Dosa",85],["Masala Ragi Dosa",125],["Ghee Masala Ragi Dosa",135],["Butter Masala Ragi Dosa",150],["Masala Ragi with Onion",135],["Ghee Masala Ragi Onion",145],["Butter Masala Ragi Onion",155],["Podi Ragi Dosa",105],["Ghee Podi Ragi Dosa",120],["Ghee Podi Ragi with Onion",130],["Butter Podi Ragi Dosa",125],["Podi Ragi with Onion",135],["AD Special Ghee Ragi Dosa",170,"Ghee, podi, onion, potato masala"]]},
+  {cat:"Specials", items:[["Ragi Idli",96,"2 pieces"],["Punugulu",89,"12 pieces · Available 4 PM – 6 PM"]]}
+];
+
+var listEl = document.getElementById('menuList');
+var chipsEl = document.getElementById('chips');
+var countEl = document.getElementById('count');
+var qEl = document.getElementById('q');
+var activeCat = 'All';
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+function render(){
+  var q = qEl.value.trim().toLowerCase();
+  var html = '', shown = 0;
+  MENU.forEach(function(group){
+    if(activeCat !== 'All' && group.cat !== activeCat) return;
+    var rows = '';
+    group.items.forEach(function(it){
+      var hay = (it[0] + ' ' + group.cat + ' ' + (it[2]||'')).toLowerCase();
+      if(q && hay.indexOf(q) === -1) return;
+      shown++;
+      rows += '<div class="item"><span class="veg" aria-hidden="true"></span>' +
+        '<span class="name">' + esc(it[0]) + (it[2] ? '<span class="note">' + esc(it[2]) + '</span>' : '') + '</span>' +
+        '<span class="leader" aria-hidden="true"></span>' +
+        '<span class="amt">' + it[1] + '</span></div>';
+    });
+    if(rows){
+      html += '<div class="cat-block"><div class="cat-head"><h3>' + esc(group.cat) + '</h3><span class="rule"></span><span class="n">' + group.items.length + (group.items.length===1?' ITEM':' ITEMS') + '</span></div>' +
+        (group.note ? '<p class="cat-note">' + esc(group.note) + '</p>' : '') +
+        '<div class="items">' + rows + '</div></div>';
+    }
+  });
+  listEl.innerHTML = html;
+  countEl.textContent = shown + (shown === 1 ? ' item' : ' items');
+  var nr = document.getElementById('noResults');
+  nr.style.display = shown ? 'none' : 'block';
+  if(!shown) document.getElementById('noResultsQ').textContent = '"' + qEl.value.trim() + '"';
+}
+
+var cats = ['All'].concat(MENU.map(function(g){return g.cat;}));
+chipsEl.innerHTML = cats.map(function(c){
+  return '<button type="button" class="chip' + (c==='All'?' active':'') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+}).join('');
+chipsEl.addEventListener('click', function(e){
+  var btn = e.target.closest('.chip');
+  if(!btn) return;
+  activeCat = btn.getAttribute('data-cat');
+  chipsEl.querySelectorAll('.chip').forEach(function(b){ b.classList.toggle('active', b === btn); });
+  render();
+});
+qEl.addEventListener('input', render);
+render();
+
+/* marquee */
+var words = ['Ragi Specials','Podi Dosa','Filter Coffee','Punugulu 4–6 PM','Idli & Sambar','AD Special','Made Fresh'];
+var track = document.getElementById('marquee');
+var seq = words.map(function(w){ return '<span>' + w + '<i>●</i></span>'; }).join('');
+track.innerHTML = seq + seq;
+
+/* live open/closed status — open 9:00 AM to 9:00 PM daily, Asia/Kolkata */
+function updateOpenStatus(){
+  var parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false
+  }).formatToParts(new Date());
+  var hour = 0, minute = 0;
+  parts.forEach(function(p){
+    if(p.type === 'hour') hour = parseInt(p.value, 10) % 24;
+    if(p.type === 'minute') minute = parseInt(p.value, 10);
+  });
+  var mins = hour * 60 + minute;
+  var isOpen = mins >= 9 * 60 && mins < 21 * 60;
+  var label = isOpen ? 'Open now · till 9:00 PM' : 'Closed · opens 9:00 AM';
+  document.querySelectorAll('[data-open-badge]').forEach(function(el){
+    el.textContent = label;
+    el.classList.toggle('is-open', isOpen);
+    el.classList.toggle('is-closed', !isOpen);
+    el.setAttribute('title', 'Open daily · 9:00 AM – 9:00 PM');
+  });
+}
+updateOpenStatus();
+setInterval(updateOpenStatus, 60000);
+
+/* scroll reveal */
+if('IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+}else{
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+}
+</script>
+</body>
+</html>
