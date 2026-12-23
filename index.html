@@ -97,6 +97,12 @@ nav.links a:hover{color:var(--cream)}
 .brand span{white-space:nowrap}
 @media(max-width:720px){nav.links a:not(.btn){display:none}.btn-call{padding:9px 15px;font-size:13px}.brand{font-size:13px;gap:8px}.brand .mark{width:30px;height:30px}}
 
+
+/* rangoli border: white wave + dots only, under header (v15) */
+.rangoli{position:absolute;top:67px;left:0;right:0;height:34px;pointer-events:none;opacity:.95;
+  background-repeat:repeat-x;background-position:center top;background-size:96px 34px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='34' viewBox='0 0 96 34'%3E%3Cpath d='M0 17 Q12 4 24 17 T48 17 T72 17 T96 17' fill='none' stroke='%23faf3ea' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='6' r='2.6' fill='%23faf3ea'/%3E%3Ccircle cx='36' cy='28' r='2.6' fill='%23faf3ea'/%3E%3Ccircle cx='60' cy='6' r='2.6' fill='%23faf3ea'/%3E%3Ccircle cx='84' cy='28' r='2.6' fill='%23faf3ea'/%3E%3C/svg%3E")}
+
 /* hero */
 .hero{position:relative;padding:150px 0 0;background:
   radial-gradient(900px 520px at 85% -10%,rgba(255,122,26,.22),transparent 60%),
@@ -298,6 +304,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 120px;background:var(--in
 </header>
 
 <div class="hero" id="top" data-section="hero">
+  <div class="rangoli" aria-hidden="true"></div>
   <div class="wrap">
     <span class="eyebrow open-badge" data-open-badge aria-live="polite">Open daily · 9:00 AM – 9:00 PM</span>
     <div class="hero-grid">
