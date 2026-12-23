@@ -527,7 +527,7 @@ qEl.addEventListener('input', render);
 render();
 
 /* marquee */
-var words = ['<b>No Soda</b> · Naturally Fermented','Ragi Specials','<b>No Soda</b> · Naturally Fermented','Podi Dosa','Filter Coffee','<b>No Soda</b> · Naturally Fermented','Punugulu 4–6 PM','AD Special'];
+var words = ['<b>No Soda</b> · Naturally Fermented','Ragi Specials','<b>No Soda</b> · Naturally Fermented','Podi Dosa','Masala Dosa','<b>No Soda</b> · Naturally Fermented','Ghee Podi Dosa','Filter Coffee ₹35'];
 var track = document.getElementById('marquee');
 var seq = words.map(function(w){ return '<span' + (w.indexOf('No Soda')>-1 ? ' class="hot"' : '') + '>' + w + '<i>●</i></span>'; }).join('');
 track.innerHTML = seq + seq;
