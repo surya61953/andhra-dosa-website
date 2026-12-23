@@ -275,10 +275,21 @@ $('genSecret').onclick=function(){var a=new Uint8Array(24);crypto.getRandomValue
   $('cfgSecret').type='text';status('Secret generated — copy it somewhere safe, then Save setup to store it encrypted.','ok');};
 $('showSecret').onclick=function(){$('cfgSecret').type=$('cfgSecret').type==='password'?'text':'password';};
 /* load + publish */
+/* Surface PostgREST error code/message (never keys/secrets) for diagnosis. */
+function apiError(r){
+  return r.text().then(function(t){
+    var detail='';
+    try{var j=JSON.parse(t);
+      detail=[j.code,j.message||j.msg,j.hint].filter(Boolean).join(' · ');
+    }catch(e){detail=(t||'').replace(/\s+/g,' ').slice(0,200);}
+    throw new Error('HTTP '+r.status+(detail?' — '+detail:''));
+  });
+}
+function checkOk(r){if(!r.ok)return apiError(r);return r;}
 $('loadBtn').onclick=function(){var c=cfg();if(!validCfg(c,false))return;
   status('Loading live content…');
   fetch(c.url+'/rest/v1/site_content?shop_id=eq.'+encodeURIComponent(c.shop)+'&select=content,updated_at',{headers:headers(c,false)})
-   .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+   .then(checkOk).then(function(r){return r.json();})
    .then(function(rows){if(!rows.length){status('No live content yet — editor shows defaults. Publish once to create it.','ok');return;}
      content=Object.assign(JSON.parse(JSON.stringify(DEFAULTS)),rows[0].content);render();clean();
      status('Live content loaded'+(rows[0].updated_at?' · updated '+new Date(rows[0].updated_at).toLocaleString('en-IN'):'')+'.','ok');})
@@ -287,20 +298,31 @@ $('publishBtn').onclick=function(){var c=cfg();if(!validCfg(c,true))return;
   var payload=JSON.stringify(content);
   if(payload.length>1200000){status('Content too large ('+Math.round(payload.length/1024)+' KB). Remove a large photo/logo.','bad');return;}
   status('Publishing…');
-  var patchUrl=c.url+'/rest/v1/site_content?shop_id=eq.'+encodeURIComponent(c.shop);
-  fetch(patchUrl,{method:'PATCH',headers:Object.assign(headers(c,true),{Prefer:'return=representation'}),
-    body:JSON.stringify({content:content,updated_at:new Date().toISOString()})})
-   .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+  /* return=minimal: representation would try to return the secret column,
+     which anon has no SELECT grant on (that caused HTTP 401 in v12).
+     Check existence first, then PATCH (count=exact) or POST. */
+  var rowUrl=c.url+'/rest/v1/site_content?shop_id=eq.'+encodeURIComponent(c.shop);
+  fetch(rowUrl+'&select=shop_id',{headers:headers(c,false)})
+   .then(checkOk).then(function(r){return r.json();})
    .then(function(rows){
-     if(rows.length){clean();status('Published — live for everyone now.','ok');return;}
-     return fetch(c.url+'/rest/v1/site_content',{method:'POST',headers:Object.assign(headers(c,true),{Prefer:'return=representation'}),
+     if(rows.length){
+       return fetch(rowUrl,{method:'PATCH',headers:Object.assign(headers(c,true),{Prefer:'return=minimal,count=exact'}),
+         body:JSON.stringify({content:content,updated_at:new Date().toISOString()})})
+        .then(checkOk)
+        .then(function(r){
+          var total=parseInt(((r.headers.get('content-range')||'').split('/')[1]||''),10);
+          if(total===0)throw new Error('row exists but was not updated — admin secret does not match the one first published');
+          clean();status('Published — live for everyone now.','ok');});
+     }
+     return fetch(c.url+'/rest/v1/site_content',{method:'POST',headers:Object.assign(headers(c,true),{Prefer:'return=minimal'}),
        body:JSON.stringify({shop_id:c.shop,secret:c.secret,content:content,updated_at:new Date().toISOString()})})
-      .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
-      .then(function(){clean();status('Published — content created and live for everyone.','ok');});})
-   .catch(function(err){status('Publish failed: '+err.message+'. Wrong secret, or SQL not run yet?','bad');});};
+      .then(checkOk)
+      .then(function(){clean();status('Published — content created and live for everyone.','ok');});
+   })
+   .catch(function(err){status('Publish failed: '+err.message,'bad');});};
 /* download configured website */
 function downloadConfigured(html){var c=cfg();if(!validCfg(c,false))return;
-  if(html.indexOf('__PROJECT_URL__')===-1&&html.indexOf(c.url)===-1){status('That index.html has no config placeholders — use the v12 index.html.','bad');return;}
+  if(html.indexOf('__PROJECT_URL__')===-1&&html.indexOf(c.url)===-1){status('That index.html has no config placeholders — use the v13 index.html.','bad');return;}
   var out=html.split('__PROJECT_URL__').join(c.url).split('__PUBLISHABLE_KEY__').join(c.key).split('__SHOP_ID__').join(c.shop);
   if(c.secret&&out.indexOf(c.secret)!==-1){status('Refused: admin secret found in website file.','bad');return;}
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/html'}));a.download='index.html';a.click();
@@ -308,7 +330,7 @@ function downloadConfigured(html){var c=cfg();if(!validCfg(c,false))return;
 $('downloadSite').onclick=function(){
   fetch('index.html').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
    .then(downloadConfigured)
-   .catch(function(){status('Could not fetch index.html beside admin — pick the v12 index.html file instead.','bad');});};
+   .catch(function(){status('Could not fetch index.html beside admin — pick the v13 index.html file instead.','bad');});};
 $('siteFile').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;
   f.text().then(downloadConfigured);});
 /* backup */
