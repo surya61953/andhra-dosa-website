@@ -42,7 +42,7 @@ img.preview{max-width:220px;border-radius:14px;margin-top:10px;border:1px solid 
 <label>Publishable / anon key (public)</label><input type="text" id="suKey" placeholder="sb_publishable_…" autocomplete="off">
 <label>Shop ID</label><input type="text" id="suShop" placeholder="andhra-dosa-…" autocomplete="off">
 <label>Admin secret (private, 20+ characters)</label>
-<div class="row"><input type="password" id="suSecret" placeholder="Paste or generate" autocomplete="off">
+<div class="row"><input type="password" id="suSecret" name="ad-new-admin-secret" placeholder="Paste or generate" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true">
 <button type="button" class="ghost narrow" id="suGen">Generate</button>
 <button type="button" class="ghost narrow" id="suShow">Show</button></div>
 <p class="muted">First time? Run <b>site-content-setup.sql</b> in Supabase first. Save the admin secret somewhere safe outside this device — it is your recovery key.</p>
@@ -78,10 +78,11 @@ img.preview{max-width:220px;border-radius:14px;margin-top:10px;border:1px solid 
 <label>Publishable / anon key (public)</label><input type="text" id="cfgKey" placeholder="sb_publishable_…" autocomplete="off">
 <label>Shop ID</label><input type="text" id="cfgShop" placeholder="andhra-dosa-…" autocomplete="off">
 <label>Admin secret (private — stored encrypted, unlocked by your password)</label>
-<div class="row"><input type="password" id="cfgSecret" placeholder="Saved encrypted — leave blank to keep current" autocomplete="off">
-<button type="button" class="ghost narrow" id="genSecret">Generate</button>
-<button type="button" class="ghost narrow" id="showSecret">Show</button></div>
-<p class="muted">First time? Run <b>site-content-setup.sql</b> in Supabase SQL Editor, invent/generate an admin secret here, then Publish once — that creates your content row. Keep the secret somewhere safe outside this device — it is your recovery key if you forget the password.</p>
+<div class="row"><input type="password" id="cfgSecret" name="ad-change-admin-secret" placeholder="Saved encrypted — tap Change secret only to replace it" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" readonly>
+<button type="button" class="ghost narrow" id="changeSecretBtn">Change secret</button>
+<button type="button" class="ghost narrow" id="genSecret" hidden>Generate</button>
+<button type="button" class="ghost narrow" id="showSecret" hidden>Show</button></div>
+<p class="muted" id="secretHelp">Your saved secret is used automatically after login — this box stays empty on purpose, and <b>Save setup / Publish ignore anything a browser autofills here</b>. Only tap <b>Change secret</b> if you are deliberately replacing it (for example re-entering the original secret you saved safely). A new secret will not publish until it matches Supabase — see README recovery steps. Keep the secret somewhere safe outside this device; it is your recovery key if you forget the password.</p>
 <div class="row"><button type="button" id="saveCfg">Save setup on this device</button>
 <button type="button" class="danger narrow" id="clearCfg">Forget setup</button></div>
 <h3>Configured website file</h3>
@@ -108,7 +109,7 @@ img.preview{max-width:220px;border-radius:14px;margin-top:10px;border:1px solid 
 <p class="muted">Reset only changes this editor — Publish afterwards to make it live.</p></div>
 </div><div id="status" role="status"></div>
 <script>
-var DEFAULTS = {"seo": {"title": "Andhra Dosa | South Indian Dosas in Sector 21, Kharghar, Navi Mumbai", "description": "Andhra Dosa, Sector 21 Kharghar: premium South Indian dosas, 100% soda-free. Ragi, moong and podi dosas, idli, filter coffee ₹35. Open daily 9 AM–9 PM. Call +91 81698 06504."}, "business": {"name": "Andhra Dosa", "tagline": "Sector 21 · Kharghar", "phoneDisplay": "+91 81698 06504", "phoneIntl": "+918169806504", "whatsappText": "Hi Andhra Dosa, I'd like to place an order", "hoursText": "9:00 AM – 9:00 PM", "openHour": 9, "closeHour": 21, "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Andhra+Dosa+Shop+12+Chaturbhuj+CHS+Sector+21+Kharghar+Navi+Mumbai"}, "hero": {"titleLine1": "Andhra", "titleLine2": "Dosa", "lede": "Crisp, golden dosas off the tawa, a **13-strong ragi range** with no soda and no rice, podi everything — and filter coffee to finish. A small neighbourhood spot in Sector 21.", "meta": ["Open daily **9:00 AM – 9:00 PM**", "**57** items on the menu", "Punugulu **4–6 PM**", "Filter coffee **₹35**"], "photo": "", "logo": "", "badgeA": {"show": true, "tag": "House special", "title": "AD Special · ₹170", "text": "Ghee ragi, podi, onion, masala"}, "badgeB": {"show": true, "tag": "Evenings 4–6 PM", "title": "Punugulu · ₹89", "text": "12 pieces, crisp & hot"}}, "marquee": [{"text": "No Soda · Naturally Fermented", "hot": true}, {"text": "Ragi Specials"}, {"text": "No Soda · Naturally Fermented", "hot": true}, {"text": "Podi Dosa"}, {"text": "Masala Dosa"}, {"text": "No Soda · Naturally Fermented", "hot": true}, {"text": "Ghee Podi Dosa"}, {"text": "Filter Coffee ₹35"}], "order": {"kicker": "Order online", "heading": "Dosa, delivered", "text": "Can’t make it to Sector 21? Find Andhra Dosa on your favourite app and get it delivered hot.", "links": {"swiggy": "https://www.swiggy.com/direct/brand/370873?source=swiggy-direct&subSource=instagram", "zomato": "https://link.zomato.com/xqzv/rshare?id=1570022404e6b9b6d", "ownly": "https://ownly.food/app/brand/BR532562"}}, "specials": {"kicker": "01 — Specials", "heading": "Worth the\ntrip alone", "sub": "The plates regulars come back for. Everything is made fresh on the tawa, to order.", "cards": [{"title": "AD Special Ghee Ragi Dosa", "text": "Our signature — ragi batter, generous ghee, podi, onion and potato masala, folded crisp.", "price": 170, "priceSuffix": "", "pill": "House special", "pillGreen": false}, {"title": "Punugulu", "text": "Twelve golden, crisp-fried bites. An evening-only ritual — when they’re gone, they’re gone.", "price": 89, "priceSuffix": "", "pill": "4–6 PM daily", "pillGreen": true}, {"title": "The Ragi Range", "text": "Thirteen ragi dosas, plain to butter podi with onion. No soda, no rice added — just ragi.", "price": 85, "priceSuffix": "onwards", "pill": "No soda · No rice", "pillGreen": true}]}, "menu": {"kicker": "02 — The menu", "heading": "57 ways to\nstart the day", "sub": "Dosas, idli, evening specials and filter coffee. Search it, filter it — prices exactly as on the board at the shop.", "categories": [{"cat": "Plain Dosa", "note": "", "items": [{"name": "Plain Dosa", "price": 70, "note": "", "available": true}, {"name": "Butter Plain Dosa", "price": 80, "note": "", "available": true}, {"name": "Ghee Plain Dosa", "price": 80, "note": "", "available": true}]}, {"cat": "Masala Dosa", "note": "", "items": [{"name": "Masala Dosa", "price": 90, "note": "", "available": true}, {"name": "Butter Masala Dosa", "price": 100, "note": "", "available": true}, {"name": "Ghee Masala Dosa", "price": 100, "note": "", "available": true}, {"name": "Butter Podi Masala Dosa", "price": 110, "note": "", "available": true}, {"name": "Ghee Podi Masala Dosa", "price": 110, "note": "", "available": true}]}, {"cat": "Podi Dosa", "note": "", "items": [{"name": "Podi Dosa", "price": 80, "note": "", "available": true}, {"name": "Butter Podi Dosa", "price": 90, "note": "", "available": true}, {"name": "Ghee Podi Dosa", "price": 90, "note": "", "available": true}]}, {"cat": "Coconut Dosa", "note": "", "items": [{"name": "Coconut Dosa", "price": 110, "note": "2 small pieces", "available": true}]}, {"cat": "Onion Dosa", "note": "", "items": [{"name": "Onion Dosa", "price": 85, "note": "", "available": true}, {"name": "Butter Onion Dosa", "price": 95, "note": "", "available": true}, {"name": "Ghee Onion Dosa", "price": 95, "note": "", "available": true}, {"name": "Onion Masala Dosa", "price": 100, "note": "", "available": true}, {"name": "Butter Onion Masala Dosa", "price": 115, "note": "", "available": true}, {"name": "Ghee Onion Masala Dosa", "price": 115, "note": "", "available": true}]}, {"cat": "Moong Dosa", "note": "", "items": [{"name": "Moong Dosa", "price": 75, "note": "", "available": true}, {"name": "Ghee Podi Moong Dosa", "price": 95, "note": "", "available": true}, {"name": "Onion Moong Dosa", "price": 90, "note": "", "available": true}, {"name": "Butter Onion Moong Dosa", "price": 95, "note": "", "available": true}, {"name": "Ghee Onion Moong Dosa", "price": 95, "note": "", "available": true}, {"name": "Upma Moong Dosa", "price": 100, "note": "", "available": true}, {"name": "Butter Upma Moong Dosa", "price": 110, "note": "", "available": true}, {"name": "Ghee Upma Moong Dosa", "price": 110, "note": "", "available": true}]}, {"cat": "Idli", "note": "", "items": [{"name": "Idli Chutney", "price": 60, "note": "", "available": true}, {"name": "Idli Chutney Sambar", "price": 70, "note": "", "available": true}, {"name": "Ghee Podi Idli Chutney Sambar", "price": 90, "note": "", "available": true}]}, {"cat": "Beverages", "note": "", "items": [{"name": "Filter Coffee", "price": 35, "note": "", "available": true}, {"name": "Tea", "price": 20, "note": "", "available": true}, {"name": "Green Tea", "price": 15, "note": "", "available": true}, {"name": "Water", "price": 10, "note": "", "available": true}, {"name": "Lemon Tea", "price": 20, "note": "", "available": true}]}, {"cat": "Cool Drinks", "note": "", "items": [{"name": "Hell Energy Drink", "price": 60, "note": "250 ml", "available": true}, {"name": "Paper Boat Drink", "price": 40, "note": "215 ml", "available": true}, {"name": "Schweppes Tonic Water", "price": 60, "note": "300 ml", "available": true}, {"name": "NATA Drink", "price": 40, "note": "250 ml", "available": true}, {"name": "Red Bull", "price": 125, "note": "250 ml", "available": true}, {"name": "Popping Boba", "price": 150, "note": "330 ml", "available": true}]}, {"cat": "Extras", "note": "", "items": [{"name": "Extra Chutney", "price": 10, "note": "", "available": true}, {"name": "Extra Sambar", "price": 15, "note": "", "available": true}]}, {"cat": "Ragi Specials", "note": "No soda, no rice added.", "items": [{"name": "Plain Ragi Dosa", "price": 85, "note": "", "available": true}, {"name": "Masala Ragi Dosa", "price": 125, "note": "", "available": true}, {"name": "Ghee Masala Ragi Dosa", "price": 135, "note": "", "available": true}, {"name": "Butter Masala Ragi Dosa", "price": 150, "note": "", "available": true}, {"name": "Masala Ragi with Onion", "price": 135, "note": "", "available": true}, {"name": "Ghee Masala Ragi Onion", "price": 145, "note": "", "available": true}, {"name": "Butter Masala Ragi Onion", "price": 155, "note": "", "available": true}, {"name": "Podi Ragi Dosa", "price": 105, "note": "", "available": true}, {"name": "Ghee Podi Ragi Dosa", "price": 120, "note": "", "available": true}, {"name": "Ghee Podi Ragi with Onion", "price": 130, "note": "", "available": true}, {"name": "Butter Podi Ragi Dosa", "price": 125, "note": "", "available": true}, {"name": "Podi Ragi with Onion", "price": 135, "note": "", "available": true}, {"name": "AD Special Ghee Ragi Dosa", "price": 170, "note": "Ghee, podi, onion, potato masala", "available": true}]}, {"cat": "Specials", "note": "", "items": [{"name": "Ragi Idli", "price": 96, "note": "2 pieces", "available": true}, {"name": "Punugulu", "price": 89, "note": "12 pieces · Available 4 PM – 6 PM", "available": true}]}]}, "why": {"kicker": "03 — Why Andhra Dosa", "heading": "Small shop.\nSerious tawa.", "body": "Five tables, one hot tawa, and a menu built around doing the classics properly — batter with character, podi with a kick, chutney and sambar made fresh, and ragi dosas that don’t cut corners. Come for a quick filter coffee, stay for the AD Special.", "stats": [{"big": "57", "bigSuffix": "", "text": "Items across dosas, idli, specials, beverages & cool drinks"}, {"big": "13", "bigSuffix": "+", "text": "Ragi dosas — no soda, no rice added"}, {"big": "₹35", "bigSuffix": "", "text": "Filter coffee, the proper finish to any dosa"}, {"big": "4–6", "bigSuffix": "pm", "text": "Punugulu hour — 12 pieces for ₹89", "red": true}]}, "visit": {"kicker": "04 — Visit us", "heading": "Find the\ntawa", "address": "Shop 12, Chaturbhuj CHS,\nSector 21, Kharghar,\nNavi Mumbai", "sub": "Dine in at one of our five tables, call ahead for a parcel, or order online on Swiggy, Zomato or Ownly.", "info": [{"label": "Phone", "value": "+91 81698 06504"}, {"label": "Hours", "value": "Open daily · 9:00 AM – 9:00 PM"}, {"label": "Status", "value": "", "liveStatus": true}, {"label": "Punugulu", "value": "4:00 – 6:00 PM"}, {"label": "Seating", "value": "5 tables + parcel"}, {"label": "Order online", "value": "Swiggy · Zomato · Ownly"}, {"label": "Area", "value": "Sector 21, Kharghar"}]}, "sections": {"hero": true, "marquee": true, "order": true, "specials": true, "menu": true, "why": true, "visit": true, "footer": true, "callbar": true}};
+var DEFAULTS = {"seo": {"title": "Andhra Dosa | South Indian Dosas in Sector 21, Kharghar, Navi Mumbai", "description": "Andhra Dosa, Sector 21 Kharghar: premium South Indian dosas, 100% soda-free. Ragi, moong and podi dosas, idli, filter coffee ₹35. Open daily 9 AM–9 PM. Call +91 81698 06504."}, "business": {"name": "Andhra Dosa", "tagline": "Sector 21 · Kharghar", "phoneDisplay": "+91 81698 06504", "phoneIntl": "+918169806504", "whatsappText": "Hi Andhra Dosa, I'd like to place an order", "hoursText": "9:00 AM – 9:00 PM", "openHour": 9, "closeHour": 21, "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Andhra+Dosa+Shop+12+Chaturbhuj+CHS+Sector+21+Kharghar+Navi+Mumbai"}, "hero": {"titleLine1": "Andhra", "titleLine2": "Dosa", "lede": "Crisp, golden dosas off the tawa, a **13-strong ragi range** with no soda and no rice, podi everything — and filter coffee to finish. A small neighbourhood spot in Sector 21.", "meta": ["Open daily **9:00 AM – 9:00 PM**", "**57** items on the menu", "Punugulu **4–6 PM**", "Filter coffee **₹35**"], "photo": "", "logo": "", "badgeA": {"show": true, "tag": "House special", "title": "AD Special · ₹170", "text": "Ghee ragi, podi, onion, masala"}, "badgeB": {"show": true, "tag": "Evenings 4–6 PM", "title": "Punugulu · ₹89", "text": "12 pieces, crisp & hot"}}, "marquee": [{"text": "No Soda · Naturally Fermented", "hot": true}, {"text": "Ragi Specials"}, {"text": "No Soda · Naturally Fermented", "hot": true}, {"text": "Podi Dosa"}, {"text": "Masala Dosa"}, {"text": "No Soda · Naturally Fermented", "hot": true}, {"text": "Ghee Podi Dosa"}, {"text": "Filter Coffee ₹35"}], "order": {"kicker": "Order online", "heading": "Dosa, delivered", "text": "Can’t make it to Sector 21? Find Andhra Dosa on your favourite app and get it delivered hot.", "links": {"swiggy": "https://www.swiggy.com/direct/brand/370873?source=swiggy-direct&subSource=instagram", "zomato": "https://link.zomato.com/xqzv/rshare?id=1570022404e6b9b6d", "ownly": "https://ownly.food/app/brand/BR532562"}}, "specials": {"kicker": "01 — Specials", "heading": "Worth the\ntrip alone", "sub": "The plates regulars come back for. Everything is made fresh on the tawa, to order.", "cards": [{"title": "AD Special Ghee Ragi Dosa", "text": "Our signature — ragi batter, generous ghee, podi, onion and potato masala, folded crisp.", "price": 170, "priceSuffix": "", "pill": "House special", "pillGreen": false}, {"title": "Punugulu", "text": "Twelve golden, crisp-fried bites. An evening-only ritual — when they’re gone, they’re gone.", "price": 89, "priceSuffix": "", "pill": "4–6 PM daily", "pillGreen": true}, {"title": "The Ragi Range", "text": "Thirteen ragi dosas, plain to butter podi with onion. No soda, no rice added — just ragi.", "price": 85, "priceSuffix": "onwards", "pill": "No soda · No rice", "pillGreen": true}]}, "menu": {"kicker": "02 — The menu", "heading": "57 ways to\nstart the day", "sub": "Dosas, idli, evening specials and filter coffee. Search it, filter it — prices exactly as on the board at the shop.", "categories": [{"cat": "Plain Dosa", "note": "", "items": [{"name": "Plain Dosa", "price": 70, "note": "", "available": true}, {"name": "Butter Plain Dosa", "price": 80, "note": "", "available": true}, {"name": "Ghee Plain Dosa", "price": 80, "note": "", "available": true}]}, {"cat": "Masala Dosa", "note": "", "items": [{"name": "Masala Dosa", "price": 90, "note": "", "available": true}, {"name": "Butter Masala Dosa", "price": 100, "note": "", "available": true}, {"name": "Ghee Masala Dosa", "price": 100, "note": "", "available": true}, {"name": "Butter Podi Masala Dosa", "price": 110, "note": "", "available": true}, {"name": "Ghee Podi Masala Dosa", "price": 110, "note": "", "available": true}]}, {"cat": "Podi Dosa", "note": "", "items": [{"name": "Podi Dosa", "price": 80, "note": "", "available": true}, {"name": "Butter Podi Dosa", "price": 90, "note": "", "available": true}, {"name": "Ghee Podi Dosa", "price": 90, "note": "", "available": true}]}, {"cat": "Coconut Dosa", "note": "", "items": [{"name": "Coconut Dosa", "price": 110, "note": "2 small pieces", "available": true}]}, {"cat": "Onion Dosa", "note": "", "items": [{"name": "Onion Dosa", "price": 85, "note": "", "available": true}, {"name": "Butter Onion Dosa", "price": 95, "note": "", "available": true}, {"name": "Ghee Onion Dosa", "price": 95, "note": "", "available": true}, {"name": "Onion Masala Dosa", "price": 100, "note": "", "available": true}, {"name": "Butter Onion Masala Dosa", "price": 115, "note": "", "available": true}, {"name": "Ghee Onion Masala Dosa", "price": 115, "note": "", "available": true}]}, {"cat": "Moong Dosa", "note": "", "items": [{"name": "Moong Dosa", "price": 75, "note": "", "available": true}, {"name": "Ghee Podi Moong Dosa", "price": 95, "note": "", "available": true}, {"name": "Onion Moong Dosa", "price": 90, "note": "", "available": true}, {"name": "Butter Onion Moong Dosa", "price": 95, "note": "", "available": true}, {"name": "Ghee Onion Moong Dosa", "price": 95, "note": "", "available": true}, {"name": "Upma Moong Dosa", "price": 100, "note": "", "available": true}, {"name": "Butter Upma Moong Dosa", "price": 110, "note": "", "available": true}, {"name": "Ghee Upma Moong Dosa", "price": 110, "note": "", "available": true}]}, {"cat": "Idli", "note": "", "items": [{"name": "Idli Chutney", "price": 60, "note": "", "available": true}, {"name": "Idli Chutney Sambar", "price": 70, "note": "", "available": true}, {"name": "Ghee Podi Idli Chutney Sambar", "price": 90, "note": "", "available": true}]}, {"cat": "Beverages", "note": "", "items": [{"name": "Filter Coffee", "price": 35, "note": "", "available": true}, {"name": "Tea", "price": 20, "note": "", "available": true}, {"name": "Green Tea", "price": 15, "note": "", "available": true}, {"name": "Water", "price": 10, "note": "", "available": true}, {"name": "Lemon Tea", "price": 20, "note": "", "available": true}]}, {"cat": "Cool Drinks", "note": "", "items": [{"name": "Hell Energy Drink", "price": 60, "note": "250 ml", "available": true}, {"name": "Paper Boat Drink", "price": 40, "note": "215 ml", "available": true}, {"name": "Schweppes Tonic Water", "price": 60, "note": "300 ml", "available": true}, {"name": "NATA Drink", "price": 40, "note": "250 ml", "available": true}, {"name": "Red Bull", "price": 125, "note": "250 ml", "available": true}, {"name": "Popping Boba", "price": 150, "note": "330 ml", "available": true}]}, {"cat": "Extras", "note": "", "items": [{"name": "Extra Chutney", "price": 10, "note": "", "available": true}, {"name": "Extra Sambar", "price": 15, "note": "", "available": true}]}, {"cat": "Ragi Specials", "note": "No soda, no rice added.", "items": [{"name": "Plain Ragi Dosa", "price": 85, "note": "", "available": true}, {"name": "Masala Ragi Dosa", "price": 125, "note": "", "available": true}, {"name": "Ghee Masala Ragi Dosa", "price": 135, "note": "", "available": true}, {"name": "Butter Masala Ragi Dosa", "price": 150, "note": "", "available": true}, {"name": "Masala Ragi with Onion", "price": 135, "note": "", "available": true}, {"name": "Ghee Masala Ragi Onion", "price": 145, "note": "", "available": true}, {"name": "Butter Masala Ragi Onion", "price": 155, "note": "", "available": true}, {"name": "Podi Ragi Dosa", "price": 105, "note": "", "available": true}, {"name": "Ghee Podi Ragi Dosa", "price": 120, "note": "", "available": true}, {"name": "Ghee Podi Ragi with Onion", "price": 130, "note": "", "available": true}, {"name": "Butter Podi Ragi Dosa", "price": 125, "note": "", "available": true}, {"name": "Podi Ragi with Onion", "price": 135, "note": "", "available": true}, {"name": "AD Special Ghee Ragi Dosa", "price": 170, "note": "Ghee, podi, onion, potato masala", "available": true}]}, {"cat": "Specials", "note": "", "items": [{"name": "Ragi Idli", "price": 96, "note": "2 pieces", "available": true}, {"name": "Punugulu", "price": 89, "note": "12 pieces · Available 4 PM – 6 PM", "available": true}]}]}, "why": {"kicker": "03 — Why Andhra Dosa", "heading": "Small shop.\nSerious tawa.", "body": "Five tables, one hot tawa, and a menu built around doing the classics properly — batter with character, podi with a kick, chutney and sambar made fresh, and ragi dosas that don’t cut corners. Come for a quick filter coffee, stay for the AD Special.", "stats": [{"big": "57", "bigSuffix": "", "text": "Items across dosas, idli, specials, beverages & cool drinks"}, {"big": "13", "bigSuffix": "+", "text": "Ragi dosas — no soda, no rice added"}, {"big": "₹35", "bigSuffix": "", "text": "Filter coffee, the proper finish to any dosa"}, {"big": "4–6", "bigSuffix": "pm", "text": "Punugulu hour — 12 pieces for ₹89", "red": true}]}, "visit": {"kicker": "04 — Visit us", "heading": "Find the\ntawa", "address": "Shop 12, Chaturbhuj CHS,\nSector 21, Kharghar,\nNavi Mumbai", "sub": "Dine in at one of our five tables, call ahead for a parcel, or order online on Swiggy, Zomato or Ownly.", "info": [{"label": "Phone", "value": "+91 81698 06504"}, {"label": "Hours", "value": "Open daily · 9:00 AM – 9:00 PM"}, {"label": "Status", "value": "", "liveStatus": true}, {"label": "Punugulu", "value": "4:00 – 6:00 PM"}, {"label": "Seating", "value": "5 tables + parcel"}, {"label": "Order online", "value": "Swiggy · Zomato · Ownly"}, {"label": "Area", "value": "Sector 21, Kharghar"}]}, "reviews": {"kicker": "Google reviews", "heading": "Loved in\nKharghar", "sub": "What customers say about Andhra Dosa on Google.", "overallRating": "", "reviewCount": "", "profileUrl": "https://share.google/oi0I0rdlvcDhtZN2x", "items": []}, "sections": {"hero": true, "reviews": true, "marquee": true, "order": true, "specials": true, "menu": true, "why": true, "visit": true, "footer": true, "callbar": true}};
 var content = JSON.parse(JSON.stringify(DEFAULTS));
 var CFG_KEY='ad_site_admin_cfg_v1';
 function $(id){return document.getElementById(id);}
@@ -132,10 +133,18 @@ function listEditor(title,path,renderItem,addLabel){
    '<button type="button" class="ghost small" data-add="'+path+'">+ '+addLabel+'</button>';
 }
 function moveBtns(path,i){return '<span class="row" style="flex:none"><button type="button" class="ghost small narrow" data-move="'+path+'|'+i+'|-1">↑</button><button type="button" class="ghost small narrow" data-move="'+path+'|'+i+'|1">↓</button><button type="button" class="danger small narrow" data-del="'+path+'|'+i+'">Delete</button></span>';}
+
+function normalizeContent(c){
+  var out=Object.assign(JSON.parse(JSON.stringify(DEFAULTS)),c||{});
+  out.sections=Object.assign({},DEFAULTS.sections,(c&&c.sections)||{});
+  out.reviews=Object.assign({},JSON.parse(JSON.stringify(DEFAULTS.reviews)),(c&&c.reviews)||{});
+  if(!Array.isArray(out.reviews.items))out.reviews.items=[];
+  return out;
+}
 function render(){
   var h='';
   h+=section('2 · Show / hide sections',
-    ['hero','marquee','order','specials','menu','why','visit','footer','callbar'].map(function(k){
+    ['hero','marquee','order','specials','menu','why','reviews','visit','footer','callbar'].map(function(k){
       return field(k.charAt(0).toUpperCase()+k.slice(1),'sections.'+k,'checkbox');}).join(''),true);
   h+=section('3 · Hero',
     field('Title line 1','hero.titleLine1')+field('Title line 2','hero.titleLine2')+
@@ -188,7 +197,21 @@ function render(){
       '<div class="row"><span><label>Big number</label><input type="text" data-obj="'+p+'|'+i+'|big" value="'+esc(st.big)+'"></span>'+
       '<span><label>Suffix</label><input type="text" data-obj="'+p+'|'+i+'|bigSuffix" value="'+esc(st.bigSuffix||'')+'"></span></div>'+
       '<label>Text</label><input type="text" data-obj="'+p+'|'+i+'|text" value="'+esc(st.text)+'">'+moveBtns(p,i)+'</details>';},'Add stat'));
-  h+=section('9 · Visit, hours & contact',
+
+  h+=section('9 · Google reviews',
+    '<p class="muted">Scrolling review cards on the website. Section stays hidden until at least one review is added. Add real Google reviews only — automatic Google fetch will fill this same list later.</p>'+
+    field('Kicker','reviews.kicker')+field('Heading (one line per row)','reviews.heading','textarea',1)+field('Sub-text','reviews.sub','textarea',1)+
+    '<div class="row"><span>'+field('Overall rating (e.g. 4.6)','reviews.overallRating')+'</span><span>'+field('Total Google reviews','reviews.reviewCount','number')+'</span></div>'+
+    field('Google profile / reviews link','reviews.profileUrl','url')+
+    listEditor('Reviews','reviews.items',function(r,i,p){
+      return '<details open><summary>'+esc(r.author||'Review')+' · '+esc(r.rating||5)+'★</summary>'+
+      '<label>Reviewer name</label><input type="text" data-obj="'+p+'|'+i+'|author" value="'+esc(r.author)+'">'+
+      '<div class="row"><span><label>Stars (1-5)</label><input type="number" min="1" max="5" step="1" data-obj="'+p+'|'+i+'|rating" value="'+esc(r.rating)+'"></span>'+
+      '<span><label>Date / when (e.g. 2 weeks ago)</label><input type="text" data-obj="'+p+'|'+i+'|relativeTime" value="'+esc(r.relativeTime||r.date||'')+'"></span></div>'+
+      '<label>Review text</label><textarea class="small" data-obj="'+p+'|'+i+'|text">'+esc(r.text)+'</textarea>'+
+      '<label>Source</label><input type="text" data-obj="'+p+'|'+i+'|source" value="'+esc(r.source||'Google')+'">'+
+      moveBtns(p,i)+'</details>';},'Add review'));
+  h+=section('10 · Visit, hours & contact',
     field('Kicker','visit.kicker')+field('Heading (one line per row)','visit.heading','textarea',1)+
     field('Address (one line per row)','visit.address','textarea',1)+field('Sub-text','visit.sub','textarea',1)+
     listEditor('Info rows','visit.info',function(row,i,p){
@@ -200,7 +223,7 @@ function render(){
     field('WhatsApp message','business.whatsappText')+field('Directions link','business.directionsUrl','url')+
     '<div class="row"><span>'+field('Opens (hour, 24h)','business.openHour','number')+'</span><span>'+field('Closes (hour, 24h)','business.closeHour','number')+'</span></div>'+
     field('Hours text','business.hoursText'));
-  h+=section('10 · Google / SEO',
+  h+=section('11 · Google / SEO',
     field('Page title','seo.title')+field('Search description','seo.description','textarea')+
     '<p class="muted">Note: Google reads the built-in title first; live edits update the page title/description for visitors and shares.</p>');
   $('editor').innerHTML=h;
@@ -211,6 +234,7 @@ function newItemFor(path){
   if(path==='specials.cards')return {title:'New card',text:'',price:0,priceSuffix:'',pill:'',pillGreen:false};
   if(path==='why.stats')return {big:'',bigSuffix:'',text:''};
   if(path==='visit.info')return {label:'Label',value:'Value'};
+  if(path==='reviews.items')return {id:'',author:'',rating:5,date:'',relativeTime:'',text:'',source:'Google',sourceUrl:'',profilePhotoUrl:'',language:'',syncedAt:''};
   if(path==='menu.categories')return {cat:'New Category',note:'',items:[{name:'New Item',price:0,note:'',available:true}]};
   return {};
 }
@@ -248,8 +272,38 @@ document.addEventListener('change',function(e){
   }
 });
 /* config */
+/* v14: the secret field must never override the vault by accident.
+   Browsers/password managers can autofill a password-type field with
+   the admin PASSWORD after login; v13 preferred the field, so Publish
+   sent the password (secret mismatch) and Save setup could overwrite
+   the encrypted vault with it. Now the decrypted vault secret always
+   wins unless the user explicitly entered Change-secret mode AND
+   typed/generated a value there. */
+var secretChangeMode=false, secretFieldDirty=false;
+function clearSecretField(){
+  secretChangeMode=false;secretFieldDirty=false;
+  var f=$('cfgSecret');if(f){f.value='';f.type='password';f.readOnly=true;
+    f.placeholder='Saved encrypted — tap Change secret only to replace it';}
+  var g=$('genSecret'),sh=$('showSecret'),cb=$('changeSecretBtn');
+  if(g)g.hidden=true;if(sh)sh.hidden=true;if(cb)cb.textContent='Change secret';
+}
+function enterSecretChangeMode(){
+  secretChangeMode=true;secretFieldDirty=false;
+  var f=$('cfgSecret');f.value='';f.type='password';f.readOnly=false;
+  f.placeholder='Type/paste the replacement secret (20+ characters)';
+  $('genSecret').hidden=false;$('showSecret').hidden=false;
+  $('changeSecretBtn').textContent='Cancel change';
+  status('Change-secret mode: type the replacement secret, then Save setup. Cancel leaves your saved secret untouched.','ok');
+  f.focus();
+}
 function cfg(){return {url:$('cfgUrl').value.trim().replace(/\/rest\/v1\/?$/,'').replace(/\/+$/,''),
-  key:$('cfgKey').value.trim(),shop:$('cfgShop').value.trim(),secret:($('cfgSecret').value||unlockedSecret||'')};}
+  key:$('cfgKey').value.trim(),shop:$('cfgShop').value.trim(),
+  /* Publish/Load/Download always use the vault secret. A typed
+     replacement takes effect only after Save setup encrypts it —
+     so device vault and Supabase can never silently diverge. */
+  secret:(unlockedSecret||'')};}
+function typedReplacementSecret(){
+  return (secretChangeMode&&secretFieldDirty)?$('cfgSecret').value:'';}
 function headers(c,admin){var h={apikey:c.key,'Content-Type':'application/json'};
   if(/^eyJ/.test(c.key))h.Authorization='Bearer '+c.key;
   if(admin)h['x-admin-secret']=c.secret;return h;}
@@ -259,20 +313,39 @@ function validCfg(c,needSecret){
   if(needSecret&&c.secret.length<20){status('Admin secret must be at least 20 characters.','bad');return false;}
   return true;}
 function loadCfg(){try{var c=JSON.parse(localStorage.getItem(CFG_KEY)||'null');if(!c)return;
-  $('cfgUrl').value=c.url||'';$('cfgKey').value=c.key||'';$('cfgShop').value=c.shop||'';$('cfgSecret').value='';}catch(e){}}
+  $('cfgUrl').value=c.url||'';$('cfgKey').value=c.key||'';$('cfgShop').value=c.shop||'';clearSecretField();}catch(e){clearSecretField();}}
 function savePublicCfg(c){localStorage.setItem(CFG_KEY,JSON.stringify({url:c.url,key:c.key,shop:c.shop}));}
-$('saveCfg').onclick=function(){var c=cfg();if(!validCfg(c,true))return;
+$('changeSecretBtn').onclick=function(){
+  if(secretChangeMode){clearSecretField();status('Secret change cancelled — saved secret unchanged.','ok');}
+  else enterSecretChangeMode();};
+$('cfgSecret').addEventListener('input',function(){
+  /* Only real typing in explicit change mode counts. Autofill into the
+     readonly field (or before Change secret is tapped) is ignored. */
+  if(secretChangeMode)secretFieldDirty=true;});
+$('saveCfg').onclick=function(){
+  var replacing=secretChangeMode&&secretFieldDirty;
+  var c=cfg();if(replacing)c.secret=typedReplacementSecret();
+  if(!validCfg(c,true))return;
   savePublicCfg(c);
-  encryptVault(sessionPassword,c.secret).then(function(){unlockedSecret=c.secret;$('cfgSecret').value='';
-    status('Setup saved — secret stored encrypted on this device.','ok');})
+  if(!replacing){
+    /* Blank/autofilled secret box: keep the existing encrypted vault
+       exactly as it is — never re-encrypt whatever is in the field. */
+    clearSecretField();
+    status('Setup saved — saved admin secret kept unchanged.','ok');return;}
+  if(!confirm('Replace the admin secret stored on this device? Publish will only work if this exact secret matches Supabase (the one first published, or one you set by SQL recovery).'))return;
+  encryptVault(sessionPassword,c.secret).then(function(){unlockedSecret=c.secret;clearSecretField();
+    status('Secret replaced on this device (stored encrypted). Now Publish to check it matches Supabase.','ok');})
    .catch(function(){status('Could not encrypt secret on this device.','bad');});};
 $('clearCfg').onclick=function(){if(confirm('Forget setup AND encrypted vault on this device? You will need the admin secret to set up again.')){
   localStorage.removeItem(CFG_KEY);localStorage.removeItem(VAULT_KEY);
-  ['cfgUrl','cfgKey','cfgShop','cfgSecret'].forEach(function(id){$(id).value='';});
+  ['cfgUrl','cfgKey','cfgShop'].forEach(function(id){$(id).value='';});clearSecretField();
   lockApp();status('Setup forgotten on this device.','ok');}};
-$('genSecret').onclick=function(){var a=new Uint8Array(24);crypto.getRandomValues(a);
+$('genSecret').onclick=function(){
+  if(!secretChangeMode)enterSecretChangeMode();
+  var a=new Uint8Array(24);crypto.getRandomValues(a);
   $('cfgSecret').value=Array.from(a).map(function(b){return 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789'[b%57];}).join('');
-  $('cfgSecret').type='text';status('Secret generated — copy it somewhere safe, then Save setup to store it encrypted.','ok');};
+  secretFieldDirty=true;
+  $('cfgSecret').type='text';status('Secret generated — copy it somewhere safe, then Save setup to store it encrypted. It must also be set in Supabase (first publish or SQL recovery) before Publish works.','ok');};
 $('showSecret').onclick=function(){$('cfgSecret').type=$('cfgSecret').type==='password'?'text':'password';};
 /* load + publish */
 /* Surface PostgREST error code/message (never keys/secrets) for diagnosis. */
@@ -291,7 +364,7 @@ $('loadBtn').onclick=function(){var c=cfg();if(!validCfg(c,false))return;
   fetch(c.url+'/rest/v1/site_content?shop_id=eq.'+encodeURIComponent(c.shop)+'&select=content,updated_at',{headers:headers(c,false)})
    .then(checkOk).then(function(r){return r.json();})
    .then(function(rows){if(!rows.length){status('No live content yet — editor shows defaults. Publish once to create it.','ok');return;}
-     content=Object.assign(JSON.parse(JSON.stringify(DEFAULTS)),rows[0].content);render();clean();
+     content=normalizeContent(rows[0].content);render();clean();
      status('Live content loaded'+(rows[0].updated_at?' · updated '+new Date(rows[0].updated_at).toLocaleString('en-IN'):'')+'.','ok');})
    .catch(function(err){status('Load failed: '+err.message+'. Check URL/key and that the SQL was run.','bad');});};
 $('publishBtn').onclick=function(){var c=cfg();if(!validCfg(c,true))return;
@@ -311,7 +384,7 @@ $('publishBtn').onclick=function(){var c=cfg();if(!validCfg(c,true))return;
         .then(checkOk)
         .then(function(r){
           var total=parseInt(((r.headers.get('content-range')||'').split('/')[1]||''),10);
-          if(total===0)throw new Error('row exists but was not updated — admin secret does not match the one first published');
+          if(total===0)throw new Error('content row exists for Shop ID “'+c.shop+'” but was not updated — the admin secret stored on this device does not match Supabase. Re-enter your saved original secret via Change secret → Save setup → Publish, or reset it in Supabase SQL (README: Secret mismatch recovery)');
           clean();status('Published — live for everyone now.','ok');});
      }
      return fetch(c.url+'/rest/v1/site_content',{method:'POST',headers:Object.assign(headers(c,true),{Prefer:'return=minimal'}),
@@ -322,7 +395,7 @@ $('publishBtn').onclick=function(){var c=cfg();if(!validCfg(c,true))return;
    .catch(function(err){status('Publish failed: '+err.message,'bad');});};
 /* download configured website */
 function downloadConfigured(html){var c=cfg();if(!validCfg(c,false))return;
-  if(html.indexOf('__PROJECT_URL__')===-1&&html.indexOf(c.url)===-1){status('That index.html has no config placeholders — use the v13 index.html.','bad');return;}
+  if(html.indexOf('__PROJECT_URL__')===-1&&html.indexOf(c.url)===-1){status('That index.html has no config placeholders — use the v14 index.html.','bad');return;}
   var out=html.split('__PROJECT_URL__').join(c.url).split('__PUBLISHABLE_KEY__').join(c.key).split('__SHOP_ID__').join(c.shop);
   if(c.secret&&out.indexOf(c.secret)!==-1){status('Refused: admin secret found in website file.','bad');return;}
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/html'}));a.download='index.html';a.click();
@@ -330,7 +403,7 @@ function downloadConfigured(html){var c=cfg();if(!validCfg(c,false))return;
 $('downloadSite').onclick=function(){
   fetch('index.html').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
    .then(downloadConfigured)
-   .catch(function(){status('Could not fetch index.html beside admin — pick the v13 index.html file instead.','bad');});};
+   .catch(function(){status('Could not fetch index.html beside admin — pick the v14 index.html file instead.','bad');});};
 $('siteFile').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;
   f.text().then(downloadConfigured);});
 /* backup */
@@ -338,7 +411,7 @@ $('exportBtn').onclick=function(){var a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(content,null,2)],{type:'application/json'}));
   a.download='andhra-dosa-website-content-backup.json';a.click();};
 $('importFile').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;
-  f.text().then(function(t){content=Object.assign(JSON.parse(JSON.stringify(DEFAULTS)),JSON.parse(t));render();dirty();status('Backup imported into editor. Publish to make it live.','ok');})
+  f.text().then(function(t){content=normalizeContent(JSON.parse(t));render();dirty();status('Backup imported into editor. Publish to make it live.','ok');})
    .catch(function(){status('Import failed — not a valid backup JSON.','bad');});});
 $('resetBtn').onclick=function(){if(confirm('Reset editor to built-in defaults?')){content=JSON.parse(JSON.stringify(DEFAULTS));render();dirty();status('Defaults restored in editor. Publish to make live.','ok');}};
 /* ===== Password login + encrypted secret vault =====
@@ -407,13 +480,15 @@ function showLock(){
 }
 function unlockApp(secret,password){
   unlockedSecret=secret;sessionPassword=password;clearAttempts();
+  $('lockPw').value='';$('lockPw2').value='';$('suSecret').value='';
+  clearSecretField();
   $('lockScreen').hidden=true;$('app').hidden=false;
-  loadCfg();render();resetIdle();
+  loadCfg();clearSecretField();render();resetIdle();
 }
 function lockApp(){
   unlockedSecret=null;sessionPassword=null;
   if(idleTimer)clearTimeout(idleTimer);
-  $('cfgSecret').value='';['cpCurrent','cpNew','cpNew2'].forEach(function(id){var e=$(id);if(e)e.value='';});
+  clearSecretField();['cpCurrent','cpNew','cpNew2','lockPw','lockPw2','suSecret'].forEach(function(id){var e=$(id);if(e)e.value='';});
   content=JSON.parse(JSON.stringify(DEFAULTS));$('editor').innerHTML='';clean();
   showLock();
 }
