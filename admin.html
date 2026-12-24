@@ -67,7 +67,7 @@ img.preview{max-width:220px;border-radius:14px;margin-top:10px;border:1px solid 
 <div class="publishbar row">
   <button id="publishBtn">Publish changes</button>
   <button class="ghost narrow" id="loadBtn">Load live</button>
-  <a id="previewLink" href="index.html" target="_blank" rel="noopener"><button type="button" class="ghost">Preview site</button></a>
+  <a id="previewLink" href="https://andhradosa.in/" target="_blank" rel="noopener"><button type="button" class="ghost">Preview site</button></a>
   <span class="narrow muted" id="dirtyFlag"></span>
   <button class="ghost narrow" id="lockBtn">🔒 Lock</button>
 </div>
@@ -395,7 +395,7 @@ $('publishBtn').onclick=function(){var c=cfg();if(!validCfg(c,true))return;
    .catch(function(err){status('Publish failed: '+err.message,'bad');});};
 /* download configured website */
 function downloadConfigured(html){var c=cfg();if(!validCfg(c,false))return;
-  if(html.indexOf('__PROJECT_URL__')===-1&&html.indexOf(c.url)===-1){status('That index.html has no config placeholders — use the v14 index.html.','bad');return;}
+  if(html.indexOf('__PROJECT_URL__')===-1&&html.indexOf(c.url)===-1){status('That index.html has no config placeholders — use the v20 index.html.','bad');return;}
   var out=html.split('__PROJECT_URL__').join(c.url).split('__PUBLISHABLE_KEY__').join(c.key).split('__SHOP_ID__').join(c.shop);
   if(c.secret&&out.indexOf(c.secret)!==-1){status('Refused: admin secret found in website file.','bad');return;}
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/html'}));a.download='index.html';a.click();
@@ -403,7 +403,7 @@ function downloadConfigured(html){var c=cfg();if(!validCfg(c,false))return;
 $('downloadSite').onclick=function(){
   fetch('index.html').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
    .then(downloadConfigured)
-   .catch(function(){status('Could not fetch index.html beside admin — pick the v14 index.html file instead.','bad');});};
+   .catch(function(){status('Could not fetch index.html beside admin — pick the v20 index.html file instead.','bad');});};
 $('siteFile').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;
   f.text().then(downloadConfigured);});
 /* backup */
