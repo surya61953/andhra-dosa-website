@@ -226,6 +226,47 @@ h2{font-size:clamp(36px,5.4vw,58px);font-weight:900;letter-spacing:-.02em;line-h
 @media(max-width:820px){.items{grid-template-columns:1fr}}
 
 
+
+/* bulk orders & preorders */
+.bulk{background:radial-gradient(760px 420px at 92% 0,rgba(255,122,26,.18),transparent 60%),linear-gradient(160deg,#2d1745,#180a26)}
+.bulk-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
+.bulk-uses{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0}
+.bulk-uses span{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffb27d;border:1px solid rgba(255,122,26,.45);background:rgba(255,122,26,.12);padding:8px 13px;border-radius:999px}
+.bulk-note{color:var(--cream-dim);font-size:15.5px;line-height:1.6;max-width:32em}
+.bulk-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.bulk-meta span{background:rgba(250,243,234,.07);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:800;font-size:14px}
+.bulk-meta small{display:block;color:var(--cream-dim);font-weight:600;font-size:12px;margin-top:2px}
+.bulk-form{background:rgba(250,243,234,.05);border:1.5px solid var(--line);border-radius:26px;padding:30px}
+.bulk-form label{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-dim);margin:0 0 8px}
+.bulk-form input,.bulk-form select,.bulk-form textarea{width:100%;font:inherit;font-size:16px;color:var(--cream);background:rgba(24,10,38,.55);border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;outline:0}
+.bulk-form input:focus,.bulk-form select:focus,.bulk-form textarea:focus{border-color:var(--green)}
+.bulk-form select option{color:#241433}
+.bulk-form textarea{min-height:82px;resize:vertical}
+.bulk-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bulk-field{margin-bottom:18px}
+.bulk-items-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:4px 0 10px}
+.bulk-items-head b{font-size:15px}
+.bulk-add{font:inherit;font-size:13px;font-weight:800;color:var(--ink);background:var(--green);border:0;border-radius:999px;padding:9px 15px;cursor:pointer}
+.bulk-item-row{display:grid;grid-template-columns:1fr 86px 42px;gap:10px;margin-bottom:10px}
+.bulk-item-row input{text-align:center}
+.bulk-remove{font:inherit;font-size:18px;color:#ffb27d;background:transparent;border:1.5px solid rgba(255,122,26,.45);border-radius:14px;cursor:pointer}
+.bulk-est{color:var(--cream-dim);font-size:14px;margin:6px 0 18px}
+.bulk-est b{color:var(--cream)}
+.bulk-error{display:none;background:rgba(226,55,68,.14);border:1.5px solid rgba(226,55,68,.55);color:#ffd7da;border-radius:14px;padding:13px 16px;font-size:14.5px;margin-bottom:18px}
+.bulk-actions{display:flex;flex-wrap:wrap;gap:13px}
+.bulk-actions button{font:inherit;cursor:pointer}
+.bulk-pay{background:rgba(255,122,26,.1);border:1.5px solid rgba(255,122,26,.5);border-radius:18px;padding:18px;margin:4px 0 18px}
+.bulk-pay b.pay-title{display:block;font-size:15px;margin-bottom:8px}
+.bulk-pay p{color:var(--cream-dim);font-size:14px;line-height:1.55}
+.bulk-upi{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.bulk-upi code{font-size:16px;font-weight:800;color:var(--cream);background:rgba(24,10,38,.6);border:1.5px dashed rgba(255,122,26,.6);border-radius:12px;padding:11px 14px;word-break:break-all}
+.bulk-copy{font:inherit;font-size:13px;font-weight:800;color:var(--ink);background:var(--green);border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
+.bulk-check{display:flex!important;gap:11px;align-items:flex-start;text-transform:none!important;letter-spacing:0!important;font-size:14.5px!important;color:var(--cream)!important;line-height:1.5;cursor:pointer;margin:14px 0 0!important}
+.bulk-check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#ff7a1a}
+.bulk-fine{color:var(--cream-dim);font-size:13px;line-height:1.55;margin-top:16px}
+@media(max-width:880px){.bulk-grid{grid-template-columns:1fr;gap:34px}.bulk-form{padding:24px 20px}}
+@media(max-width:560px){.bulk-row{grid-template-columns:1fr}.bulk-item-row{grid-template-columns:1fr 74px 40px}.bulk-actions .btn{width:100%;justify-content:center;text-align:center}}
+
 /* google reviews */
 .reviews{background:radial-gradient(760px 420px at 8% 0,rgba(255,122,26,.16),transparent 60%),linear-gradient(160deg,#2d1745,#180a26);overflow:hidden}
 .reviews .sec-head{margin-bottom:28px}
@@ -323,6 +364,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 120px;background:var(--in
     <nav class="links" aria-label="Main">
       <a href="#specials">Specials</a>
       <a href="#menu">Menu</a>
+      <a href="#bulk" id="navBulk">Bulk orders</a>
       <a href="#reviews" id="navReviews" style="display:none">Reviews</a>
       <a href="#order">Order</a>
       <a href="#visit">Visit</a>
@@ -437,6 +479,58 @@ footer{border-top:1px solid var(--line);padding:44px 0 120px;background:var(--in
   </div>
 </section>
 
+
+<section class="bulk" id="bulk" data-section="bulk">
+  <div class="wrap bulk-grid">
+    <div class="reveal">
+      <div class="kicker" id="bulkKicker">Bulk orders &amp; preorders</div>
+      <h2 id="bulkHeading">Feeding a<br>crowd?</h2>
+      <p class="bulk-note" id="bulkSub" style="margin-top:20px">Office breakfasts, PG and hostel orders, society events, family functions — tell us what you need and when, and we will confirm on WhatsApp.</p>
+      <div class="bulk-uses" id="bulkUses"><span>Offices</span><span>PGs &amp; hostels</span><span>Events</span><span>Family functions</span></div>
+      <p class="bulk-note" id="bulkNote">Fresh off the tawa, packed hot. Prepayment confirms your order — pay by UPI, send the payment screenshot on WhatsApp, and we confirm once we verify it.</p>
+      <div class="bulk-meta" id="bulkMeta"></div>
+      <div class="visit-cta">
+        <a class="btn btn-green" id="bulkCall" href="tel:+918169806504">Call the shop</a>
+      </div>
+    </div>
+    <form class="bulk-form reveal" id="bulkForm" novalidate>
+      <div class="bulk-error" id="bulkError" role="alert"></div>
+      <div class="bulk-row">
+        <div class="bulk-field"><label for="bulkName">Your name *</label><input id="bulkName" name="name" type="text" autocomplete="name" placeholder="e.g. Priya Sharma"></div>
+        <div class="bulk-field"><label for="bulkPhone">Phone / WhatsApp *</label><input id="bulkPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile"></div>
+      </div>
+      <div class="bulk-row">
+        <div class="bulk-field"><label for="bulkType">Order type *</label>
+          <select id="bulkType" name="type"><option value="Bulk order">Bulk order</option><option value="Preorder">Preorder</option></select></div>
+        <div class="bulk-field"><label for="bulkPeople">How many people?</label><input id="bulkPeople" name="people" type="number" min="1" inputmode="numeric" placeholder="e.g. 25"></div>
+      </div>
+      <div class="bulk-row">
+        <div class="bulk-field"><label for="bulkDate">Date needed *</label><input id="bulkDate" name="date" type="date"></div>
+        <div class="bulk-field"><label for="bulkTime">Time needed *</label><input id="bulkTime" name="time" type="time"></div>
+      </div>
+      <div class="bulk-field"><label for="bulkFulfil">Pickup or delivery?</label>
+        <select id="bulkFulfil" name="fulfilment"><option value="Pickup from shop">Pickup from shop</option><option value="Delivery">Delivery</option><option value="Not sure yet">Not sure yet</option></select></div>
+      <div class="bulk-items-head"><b>Items &amp; quantity</b><button type="button" class="bulk-add" id="bulkAddItem">+ Add item</button></div>
+      <div id="bulkItems"></div>
+      <p class="bulk-est" id="bulkEstimate">Pick items to see an estimated total.</p>
+      <div class="bulk-field"><label for="bulkOther">Anything else / other items</label>
+        <textarea id="bulkOther" name="other" placeholder="e.g. less spicy, extra chutney, delivery address if needed…"></textarea></div>
+      <div class="bulk-pay" id="bulkPay">
+        <b class="pay-title">Prepayment required to confirm</b>
+        <p id="bulkPayNote">Pay the estimated total by UPI, then attach the payment screenshot in the WhatsApp chat. The shop verifies the screenshot and confirms your order on WhatsApp.</p>
+        <div class="bulk-upi" id="bulkUpiRow" style="display:none"><code id="bulkUpiId"></code><button type="button" class="bulk-copy" id="bulkCopyUpi">Copy UPI ID</button></div>
+        <p id="bulkUpiMissing">UPI details will be shared by the shop on WhatsApp — please pay as soon as you receive them and attach the screenshot in that chat.</p>
+        <label class="bulk-check"><input type="checkbox" id="bulkPaid"><span id="bulkPaidLabel">I understand prepayment is required and I will attach the payment screenshot on WhatsApp for verification.</span></label>
+      </div>
+      <div class="bulk-actions">
+        <button type="submit" class="btn btn-green">Send on WhatsApp</button>
+        <a class="btn btn-ghost" id="bulkCall2" href="tel:+918169806504">Call instead</a>
+      </div>
+      <p class="bulk-fine">Submitting opens WhatsApp with your order details filled in — press send there and attach your payment screenshot in that chat. Your order is confirmed only after the shop verifies the payment screenshot on WhatsApp.</p>
+    </form>
+  </div>
+</section>
+
 <section class="why" id="why" data-section="why">
   <div class="wrap why-grid">
     <div class="reveal">
@@ -502,7 +596,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 120px;background:var(--in
 <footer data-section="footer">
   <div class="wrap foot">
     <div><div class="logo foot-logo" role="img" aria-label="Andhra Dosa logo"></div><b>Andhra Dosa</b><br>Shop 12, Chaturbhuj CHS, Sector 21, Kharghar, Navi Mumbai<br>Open daily · 9:00 AM – 9:00 PM</div>
-    <div><a href="#menu">Menu</a> · <a href="#specials">Specials</a> · <a href="#order">Order online</a> · <a href="#visit">Visit</a><br>On Swiggy, Zomato &amp; Ownly · <a href="tel:+918169806504">+91 81698 06504</a></div>
+    <div><a href="#menu">Menu</a> · <a href="#specials">Specials</a> · <a href="#bulk">Bulk orders</a> · <a href="#order">Order online</a> · <a href="#visit">Visit</a><br>On Swiggy, Zomato &amp; Ownly · <a href="tel:+918169806504">+91 81698 06504</a></div>
   </div>
 </footer>
 
@@ -535,39 +629,54 @@ var qEl = document.getElementById('q');
 var activeCat = 'All';
 
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function itemAvailable(raw){var it=Array.isArray(raw)?{available:true}:raw;return !(it&&(it.available===false||it.available==='false'));}
+function menuItemTotal(){return (MENU||[]).reduce(function(n,g){return n+((g&&g.items)||[]).filter(itemAvailable).length;},0);}
+function updateItemCounts(total){
+  var hm=document.getElementById('heroMeta');
+  if(hm)hm.querySelectorAll('span').forEach(function(sp){
+    if(/\d+\s+items?\s+on\s+the\s+menu/i.test(sp.textContent))
+      sp.innerHTML=sp.innerHTML.replace(/\d+(?=\s*(?:<\/b>)?\s*items?\s+on\s+the\s+menu)/i,String(total));});
+  var mh=document.getElementById('menuHeading');
+  if(mh&&/^\s*\d+\b/.test(mh.textContent))mh.innerHTML=mh.innerHTML.replace(/^\s*\d+/,String(total));
+  var ws=document.getElementById('whyStats');
+  if(ws)ws.querySelectorAll('.stat').forEach(function(st){
+    var big=st.querySelector('.big'),txt=st.querySelector('p');
+    if(big&&txt&&/^\s*\d+\s*$/.test(big.textContent)&&/^\s*items?\b/i.test(txt.textContent))big.textContent=String(total);});
+}
 
 function render(){
   var q = qEl.value.trim().toLowerCase();
   var html = '', shown = 0;
   MENU.forEach(function(group){
     if(activeCat !== 'All' && group.cat !== activeCat) return;
-    var rows = '';
-    group.items.forEach(function(raw){
+    var rows = '', catShown = 0;
+    (group.items||[]).forEach(function(raw){
       var it = Array.isArray(raw) ? {name:raw[0],price:raw[1],note:raw[2]||'',available:true} : raw;
-      if(it.available === false) return;
+      if(!itemAvailable(raw)) return;
       var hay = (it.name + ' ' + group.cat + ' ' + (it.note||'')).toLowerCase();
       if(q && hay.indexOf(q) === -1) return;
-      shown++;
+      shown++; catShown++;
       rows += '<div class="item"><span class="veg" aria-hidden="true"></span>' +
         '<span class="name">' + esc(it.name) + (it.note ? '<span class="note">' + esc(it.note) + '</span>' : '') + '</span>' +
         '<span class="leader" aria-hidden="true"></span>' +
         '<span class="amt">' + esc(String(it.price)) + '</span></div>';
     });
     if(rows){
-      html += '<div class="cat-block"><div class="cat-head"><h3>' + esc(group.cat) + '</h3><span class="rule"></span><span class="n">' + group.items.length + (group.items.length===1?' ITEM':' ITEMS') + '</span></div>' +
+      html += '<div class="cat-block"><div class="cat-head"><h3>' + esc(group.cat) + '</h3><span class="rule"></span><span class="n">' + catShown + (catShown===1?' ITEM':' ITEMS') + '</span></div>' +
         (group.note ? '<p class="cat-note">' + esc(group.note) + '</p>' : '') +
         '<div class="items">' + rows + '</div></div>';
     }
   });
   listEl.innerHTML = html;
   countEl.textContent = shown + (shown === 1 ? ' item' : ' items');
+  updateItemCounts(menuItemTotal());
   var nr = document.getElementById('noResults');
   nr.style.display = shown ? 'none' : 'block';
   if(!shown) document.getElementById('noResultsQ').textContent = '"' + qEl.value.trim() + '"';
 }
 
 function buildChips(){
-var cats = ['All'].concat(MENU.map(function(g){return g.cat;}));
+var cats = ['All'].concat(MENU.filter(function(g){return ((g&&g.items)||[]).some(itemAvailable);}).map(function(g){return g.cat;}));
 chipsEl.innerHTML = cats.map(function(c){
   return '<button type="button" class="chip' + (c==='All'?' active':'') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
 }).join('');
@@ -621,6 +730,130 @@ function updateOpenStatus(){
 updateOpenStatus();
 setInterval(updateOpenStatus, 60000);
 
+
+/* bulk orders & preorders — WhatsApp handoff, no backend/payment */
+var BULK = {whatsapp:'918169806504',minQty:10,advanceHours:4,note:'',upiId:'',paymentNote:'',requirePrepayment:true};
+function bulkMenuOptions(){
+  var opts=[];
+  (MENU||[]).forEach(function(g){(g.items||[]).forEach(function(raw){
+    if(!itemAvailable(raw))return;
+    var it=Array.isArray(raw)?{name:raw[0],price:raw[1]}:raw;
+    opts.push({name:it.name,price:Number(it.price)||0,cat:g.cat});});});
+  return opts;
+}
+function bulkAddRow(name,qty){
+  var wrap=document.getElementById('bulkItems');if(!wrap)return;
+  var opts=bulkMenuOptions();
+  var row=document.createElement('div');row.className='bulk-item-row';
+  var sel=document.createElement('select');sel.setAttribute('aria-label','Menu item');
+  sel.innerHTML='<option value="">Choose item…</option>'+opts.map(function(o){
+    return '<option value="'+esc(o.name)+'" data-price="'+o.price+'"'+(o.name===name?' selected':'')+'>'+esc(o.name)+' — ₹'+o.price+'</option>';}).join('');
+  var q=document.createElement('input');q.type='number';q.min='1';q.inputMode='numeric';q.value=qty||'';q.placeholder='Qty';q.setAttribute('aria-label','Quantity');
+  var rm=document.createElement('button');rm.type='button';rm.className='bulk-remove';rm.textContent='×';rm.setAttribute('aria-label','Remove item');
+  rm.addEventListener('click',function(){row.remove();bulkEstimate();});
+  sel.addEventListener('change',bulkEstimate);q.addEventListener('input',bulkEstimate);
+  row.appendChild(sel);row.appendChild(q);row.appendChild(rm);wrap.appendChild(row);
+}
+function bulkSelected(){
+  var out=[];
+  document.querySelectorAll('#bulkItems .bulk-item-row').forEach(function(row){
+    var sel=row.querySelector('select'),q=row.querySelector('input');
+    var qty=parseInt(q.value,10);
+    if(sel.value&&qty>0)out.push({name:sel.value,qty:qty,price:Number(sel.options[sel.selectedIndex].getAttribute('data-price'))||0});
+  });
+  return out;
+}
+function bulkEstimate(){
+  var el=document.getElementById('bulkEstimate');if(!el)return;
+  var items=bulkSelected();
+  if(!items.length){el.textContent='Pick items to see an estimated total.';return;}
+  var total=items.reduce(function(s,i){return s+i.qty*i.price;},0);
+  var qty=items.reduce(function(s,i){return s+i.qty;},0);
+  el.innerHTML='Estimated total <b>₹'+total.toLocaleString('en-IN')+'</b> for '+qty+' item'+(qty===1?'':'s')+' — final price confirmed by the shop.';
+}
+function bulkRefreshItems(){
+  var current=bulkSelected();
+  var wrap=document.getElementById('bulkItems');if(!wrap)return;
+  wrap.innerHTML='';
+  if(current.length)current.forEach(function(i){bulkAddRow(i.name,i.qty);});
+  else{bulkAddRow('', '');bulkAddRow('', '');}
+  bulkEstimate();
+}
+function bulkTodayIST(){
+  var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var o={};p.forEach(function(x){o[x.type]=x.value;});
+  return o.year+'-'+o.month+'-'+o.day;
+}
+function bulkError(msg){
+  var e=document.getElementById('bulkError');
+  if(e){e.textContent=msg;e.style.display=msg?'block':'none';}
+  if(msg&&e)e.scrollIntoView({behavior:'smooth',block:'center'});
+  return !msg;
+}
+(function initBulk(){
+  var form=document.getElementById('bulkForm');if(!form)return;
+  var dateEl=document.getElementById('bulkDate');
+  if(dateEl)dateEl.min=bulkTodayIST();
+  bulkRefreshItems();
+  var bm0=document.getElementById('bulkMeta');
+  if(bm0)bm0.innerHTML='<span>Bulk from '+BULK.minQty+' items<small>mix any items</small></span><span>'+BULK.advanceHours+' hours’ notice<small>more for very large orders</small></span><span>Prepayment required<small>verified on WhatsApp</small></span>';
+  var copyBtn=document.getElementById('bulkCopyUpi');
+  if(copyBtn)copyBtn.addEventListener('click',function(){
+    var id=(document.getElementById('bulkUpiId')||{}).textContent||'';
+    if(navigator.clipboard&&id)navigator.clipboard.writeText(id).then(function(){copyBtn.textContent='Copied ✓';setTimeout(function(){copyBtn.textContent='Copy UPI ID';},2000);});
+  });
+  var add=document.getElementById('bulkAddItem');
+  if(add)add.addEventListener('click',function(){bulkAddRow('','');});
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var name=document.getElementById('bulkName').value.trim();
+    var phoneRaw=document.getElementById('bulkPhone').value.replace(/[\s-]/g,'');
+    var phone=phoneRaw.replace(/^\+91/,'').replace(/^91(?=\d{10}$)/,'');
+    var type=document.getElementById('bulkType').value;
+    var people=document.getElementById('bulkPeople').value.trim();
+    var date=dateEl.value,time=document.getElementById('bulkTime').value;
+    var fulfil=document.getElementById('bulkFulfil').value;
+    var other=document.getElementById('bulkOther').value.trim();
+    var items=bulkSelected();
+    if(name.length<2)return bulkError('Please enter your name.');
+    if(!/^[6-9]\d{9}$/.test(phone))return bulkError('Please enter a valid 10-digit Indian mobile number.');
+    if(!date)return bulkError('Please choose the date you need the order.');
+    if(date<bulkTodayIST())return bulkError('That date has passed — please choose today or a future date.');
+    if(!time)return bulkError('Please choose the time you need the order.');
+    var when=new Date(date+'T'+time+':00+05:30');
+    var advance=Number(BULK.advanceHours)||0;
+    if(advance>0&&when.getTime()<Date.now()+advance*3600*1000)
+      return bulkError('Please give us at least '+advance+' hours’ notice for bulk orders and preorders — or call the shop and we will try our best.');
+    if(!items.length&&!other)return bulkError('Please add at least one item with quantity, or write what you need in “Anything else”.');
+    var totalQty=items.reduce(function(s,i){return s+i.qty;},0);
+    var minQty=Number(BULK.minQty)||0;
+    if(type==='Bulk order'&&minQty>0&&items.length&&totalQty<minQty)
+      return bulkError('Bulk orders start at '+minQty+' items in total. For a smaller order, choose “Preorder” or call the shop.');
+    if(BULK.requirePrepayment!==false&&!document.getElementById('bulkPaid').checked)
+      return bulkError(BULK.upiId?'Prepayment is required: please pay by UPI and tick the box, then attach the payment screenshot on WhatsApp.':'Prepayment is required: please tick the box — the shop will share UPI details on WhatsApp, then attach your payment screenshot there.');
+    bulkError('');
+    var niceDate=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(when);
+    var niceTime=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true}).format(when);
+    var lines=['Hi Andhra Dosa, I would like to place a '+type.toLowerCase()+'.','',
+      'Name: '+name,'Phone: '+phone,'Needed: '+niceDate+' at '+niceTime,'Pickup/delivery: '+fulfil];
+    if(people)lines.push('People: '+people);
+    if(items.length){lines.push('','Items:');
+      items.forEach(function(i){lines.push('• '+i.name+' × '+i.qty+' — ₹'+(i.qty*i.price).toLocaleString('en-IN'));});
+      lines.push('Estimated total: ₹'+items.reduce(function(s,i){return s+i.qty*i.price;},0).toLocaleString('en-IN'));}
+    if(other)lines.push('','Notes: '+other);
+    var estTotal=items.reduce(function(s,i){return s+i.qty*i.price;},0);
+    if(BULK.requirePrepayment!==false){
+      lines.push('');
+      if(BULK.upiId)lines.push('Prepayment: I have paid'+(estTotal?' ₹'+estTotal.toLocaleString('en-IN')+' (estimated total)':'')+' to UPI ID '+BULK.upiId+'.');
+      else lines.push('Prepayment: I am ready to prepay'+(estTotal?' ₹'+estTotal.toLocaleString('en-IN')+' (estimated total)':'')+' — please share your UPI details.');
+      lines.push('I will attach the payment screenshot in this WhatsApp chat. Please verify it and confirm my order.');
+    }
+    lines.push('','Please confirm availability'+(BULK.requirePrepayment!==false?' after verifying my payment screenshot':'')+' and final price. Thank you!');
+    var num=String(BULK.whatsapp||'918169806504').replace(/\D/g,'');
+    window.open('https://wa.me/'+num+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+  });
+})();
+
 /* scroll reveal */
 if('IntersectionObserver' in window){
   var io = new IntersectionObserver(function(entries){
@@ -671,7 +904,7 @@ window.SITE_CONFIG = {
     if(Array.isArray(sp.cards)){$('specialsCards').innerHTML=sp.cards.map(function(card,i){
       return '<article class="card reveal in"><div class="num">No. '+String(i+1).padStart(2,'0')+'</div><h3>'+esc2(card.title)+'</h3><p>'+esc2(card.text)+'</p><div class="foot"><div class="price">₹'+esc2(card.price)+(card.priceSuffix?' <small>'+esc2(card.priceSuffix)+'</small>':'')+'</div><span class="pill'+(card.pillGreen?' green':'')+'">'+esc2(card.pill)+'</span></div></article>';}).join('');}
     var mn=c.menu||{};setText('menuKicker',mn.kicker);setRich('menuHeading',mn.heading);setText('menuSub',mn.sub);
-    if(Array.isArray(mn.categories)&&mn.categories.length){MENU=mn.categories;activeCat='All';buildChips();render();}
+    if(Array.isArray(mn.categories)){MENU=mn.categories;activeCat='All';buildChips();render();if(typeof bulkRefreshItems==='function')bulkRefreshItems();}
     var w=c.why||{};setText('whyKicker',w.kicker);setRich('whyHeading',w.heading);setText('whyBody',w.body);
     if(Array.isArray(w.stats)){$('whyStats').innerHTML=w.stats.map(function(st){
       return '<div class="stat reveal in'+(st.red?' red':'')+'"><div class="big">'+esc2(st.big)+(st.bigSuffix?'<em>'+esc2(st.bigSuffix)+'</em>':'')+'</div><p>'+esc2(st.text)+'</p></div>';}).join('');}
@@ -688,6 +921,35 @@ window.SITE_CONFIG = {
     if(typeof b.closeHour==='number')CLOSE_HOUR=b.closeHour;
     if(b.hoursText)HOURS_TEXT=b.hoursText;
     updateOpenStatus();
+
+
+    /* Bulk orders & preorders: content.bulk {kicker,heading,sub,note,uses,minQty,advanceHours,whatsapp} */
+    var bk=c.bulk||{};
+    setText('bulkKicker',bk.kicker);setRich('bulkHeading',bk.heading);setText('bulkSub',bk.sub);setText('bulkNote',bk.note);
+    if(Array.isArray(bk.uses)&&bk.uses.length){var bu=$('bulkUses');if(bu)bu.innerHTML=bk.uses.map(function(u){return '<span>'+esc2(u)+'</span>';}).join('');}
+    if(typeof BULK!=='undefined'){
+      if(bk.whatsapp)BULK.whatsapp=String(bk.whatsapp).replace(/\D/g,'');
+      if(bk.minQty!=null&&bk.minQty!=='')BULK.minQty=Number(bk.minQty)||0;
+      if(bk.advanceHours!=null&&bk.advanceHours!=='')BULK.advanceHours=Number(bk.advanceHours)||0;
+      var bm=$('bulkMeta');
+      if(bm){var chips=[];
+        if(BULK.minQty>0)chips.push('<span>Bulk from '+esc2(BULK.minQty)+' items<small>mix any items</small></span>');
+        if(BULK.advanceHours>0)chips.push('<span>'+esc2(BULK.advanceHours)+' hours’ notice<small>more for very large orders</small></span>');
+        chips.push(BULK.requirePrepayment!==false?'<span>Prepayment required<small>verified on WhatsApp</small></span>':'<span>Confirmed on WhatsApp<small>shop replies to confirm</small></span>');
+        bm.innerHTML=chips.join('');}
+      if(bk.upiId!=null)BULK.upiId=String(bk.upiId).trim();
+      if(bk.paymentNote)setText('bulkPayNote',bk.paymentNote);
+      if(bk.requirePrepayment!=null)BULK.requirePrepayment=bk.requirePrepayment!==false;
+      var payBox=$('bulkPay');if(payBox)payBox.style.display=BULK.requirePrepayment===false?'none':'';
+      var upiRow=$('bulkUpiRow'),upiMissing=$('bulkUpiMissing'),upiEl=$('bulkUpiId'),paidLabel=$('bulkPaidLabel');
+      if(upiRow)upiRow.style.display=BULK.upiId?'flex':'none';
+      if(upiEl)upiEl.textContent=BULK.upiId||'';
+      if(upiMissing)upiMissing.style.display=BULK.upiId?'none':'';
+      if(paidLabel)paidLabel.textContent=BULK.upiId?'I have paid by UPI and will attach the payment screenshot on WhatsApp for verification.':'I understand prepayment is required and I will attach the payment screenshot on WhatsApp for verification.';
+      var callNum=BULK.whatsapp||String(b.phoneIntl||'').replace(/\D/g,'');
+      ['bulkCall','bulkCall2'].forEach(function(id){var a=$(id);if(a&&callNum)a.href='tel:+'+callNum;});
+    }
+    var bkNav=$('navBulk');if(bkNav)bkNav.style.display=(!c.sections||c.sections.bulk!==false)?'':'none';
 
     /* Google reviews: content.reviews {kicker,heading,sub,overallRating,reviewCount,profileUrl,
        items:[{id,author,rating,date,relativeTime,text,source,sourceUrl,profilePhotoUrl,language,syncedAt}]}
@@ -719,6 +981,7 @@ window.SITE_CONFIG = {
       var cta=$('reviewsCta');
       if(cta){cta.innerHTML=rv.profileUrl?'<a class="btn btn-green" href="'+esc2(safeUrl(rv.profileUrl))+'" target="_blank" rel="noopener">Read all reviews on Google</a>':'';}
     }
+    if(typeof updateItemCounts==='function')updateItemCounts(menuItemTotal());
     var sec=c.sections||{};
     document.querySelectorAll('[data-section]').forEach(function(e){
       var k=e.getAttribute('data-section');if(k==='reviews')return;if(k in sec)e.style.display=sec[k]?'':'none';});
